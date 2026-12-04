@@ -1,17 +1,35 @@
+
+using Microsoft.Data.SqlClient;
+using QuanLyNhanVien.Data;
+
 namespace QuanLyNhanVien
 {
     internal static class Program
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
         [STAThread]
         static void Main()
         {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            Application.Run(new MainForm());
+
+            try
+            {
+                ConnectionFactory factory =
+                    new ConnectionFactory();
+
+                using (SqlConnection conn = factory.GetSqlConnection())
+                {
+                    conn.Open();
+                    MessageBox.Show("Connected successfully!");
+                }
+
+                Application.Run(new MainForm());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Database connection failed: " + ex.Message
+                );
+            }
         }
     }
 }
