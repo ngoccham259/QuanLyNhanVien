@@ -1,4 +1,5 @@
-﻿using System;
+﻿using QuanLyNhanVien.Repositories;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -13,6 +14,11 @@ namespace QuanLyNhanVien
         public HoSoNhanVien()
         {
             InitializeComponent();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }
