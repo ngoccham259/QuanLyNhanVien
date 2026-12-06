@@ -28,17 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pbxEmployee = new PictureBox();
-            lblEmployeeName = new Label();
-            lblEmployeeCode = new Label();
-            lblEmployeeTitle = new Label();
-            lblEmployeeStatus = new Label();
-            lblEmployeeDepartment = new Label();
-            lblEmployeePhoneNumber = new Label();
-            lblEmploeeEmail = new Label();
-            lblEmployeeHiredate = new Label();
-            lblEmployeeSalaryType = new Label();
-            lblEmployeeEndDate = new Label();
             cboMonth = new ComboBox();
             cboYear = new ComboBox();
             tlpCelendar = new TableLayoutPanel();
@@ -49,138 +38,47 @@
             lblWednesday = new Label();
             lblTuesday = new Label();
             lblMonday = new Label();
-            ((System.ComponentModel.ISupportInitialize)pbxEmployee).BeginInit();
+            label1 = new Label();
+            label2 = new Label();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            lblAttendanceTotaWorkDays = new Label();
+            lblAttendanceTotalInTimeDays = new Label();
+            lblAttendanceTotalLateDays = new Label();
+            lblAttendanceTotalLeaveDays = new Label();
+            btnCalSalary = new Button();
             tlpCelendar.SuspendLayout();
+            tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
-            // 
-            // pbxEmployee
-            // 
-            pbxEmployee.Location = new Point(27, 23);
-            pbxEmployee.Name = "pbxEmployee";
-            pbxEmployee.Size = new Size(182, 254);
-            pbxEmployee.TabIndex = 0;
-            pbxEmployee.TabStop = false;
-            pbxEmployee.Click += pictureBox1_Click;
-            // 
-            // lblEmployeeName
-            // 
-            lblEmployeeName.AutoSize = true;
-            lblEmployeeName.Location = new Point(242, 23);
-            lblEmployeeName.Name = "lblEmployeeName";
-            lblEmployeeName.Size = new Size(51, 20);
-            lblEmployeeName.TabIndex = 1;
-            lblEmployeeName.Text = "NAME";
-            // 
-            // lblEmployeeCode
-            // 
-            lblEmployeeCode.AutoSize = true;
-            lblEmployeeCode.Location = new Point(242, 63);
-            lblEmployeeCode.Name = "lblEmployeeCode";
-            lblEmployeeCode.Size = new Size(48, 20);
-            lblEmployeeCode.TabIndex = 2;
-            lblEmployeeCode.Text = "CODE";
-            lblEmployeeCode.Click += label1_Click;
-            // 
-            // lblEmployeeTitle
-            // 
-            lblEmployeeTitle.AutoSize = true;
-            lblEmployeeTitle.Location = new Point(319, 63);
-            lblEmployeeTitle.Name = "lblEmployeeTitle";
-            lblEmployeeTitle.Size = new Size(38, 20);
-            lblEmployeeTitle.TabIndex = 3;
-            lblEmployeeTitle.Text = "Title";
-            // 
-            // lblEmployeeStatus
-            // 
-            lblEmployeeStatus.AutoSize = true;
-            lblEmployeeStatus.Location = new Point(243, 108);
-            lblEmployeeStatus.Name = "lblEmployeeStatus";
-            lblEmployeeStatus.Size = new Size(49, 20);
-            lblEmployeeStatus.TabIndex = 4;
-            lblEmployeeStatus.Text = "Status";
-            lblEmployeeStatus.Click += lblEmployeeStatus_Click;
-            // 
-            // lblEmployeeDepartment
-            // 
-            lblEmployeeDepartment.AutoSize = true;
-            lblEmployeeDepartment.Location = new Point(243, 153);
-            lblEmployeeDepartment.Name = "lblEmployeeDepartment";
-            lblEmployeeDepartment.Size = new Size(50, 20);
-            lblEmployeeDepartment.TabIndex = 5;
-            lblEmployeeDepartment.Text = "label1";
-            // 
-            // lblEmployeePhoneNumber
-            // 
-            lblEmployeePhoneNumber.AutoSize = true;
-            lblEmployeePhoneNumber.Location = new Point(243, 196);
-            lblEmployeePhoneNumber.Name = "lblEmployeePhoneNumber";
-            lblEmployeePhoneNumber.Size = new Size(50, 20);
-            lblEmployeePhoneNumber.TabIndex = 6;
-            lblEmployeePhoneNumber.Text = "label1";
-            // 
-            // lblEmploeeEmail
-            // 
-            lblEmploeeEmail.AutoSize = true;
-            lblEmploeeEmail.Location = new Point(243, 240);
-            lblEmploeeEmail.Name = "lblEmploeeEmail";
-            lblEmploeeEmail.Size = new Size(50, 20);
-            lblEmploeeEmail.TabIndex = 7;
-            lblEmploeeEmail.Text = "label1";
-            // 
-            // lblEmployeeHiredate
-            // 
-            lblEmployeeHiredate.AutoSize = true;
-            lblEmployeeHiredate.Location = new Point(509, 23);
-            lblEmployeeHiredate.Name = "lblEmployeeHiredate";
-            lblEmployeeHiredate.Size = new Size(50, 20);
-            lblEmployeeHiredate.TabIndex = 8;
-            lblEmployeeHiredate.Text = "label1";
-            // 
-            // lblEmployeeSalaryType
-            // 
-            lblEmployeeSalaryType.AutoSize = true;
-            lblEmployeeSalaryType.Location = new Point(509, 125);
-            lblEmployeeSalaryType.Name = "lblEmployeeSalaryType";
-            lblEmployeeSalaryType.Size = new Size(50, 20);
-            lblEmployeeSalaryType.TabIndex = 9;
-            lblEmployeeSalaryType.Text = "label1";
-            // 
-            // lblEmployeeEndDate
-            // 
-            lblEmployeeEndDate.AutoSize = true;
-            lblEmployeeEndDate.Location = new Point(509, 76);
-            lblEmployeeEndDate.Name = "lblEmployeeEndDate";
-            lblEmployeeEndDate.Size = new Size(50, 20);
-            lblEmployeeEndDate.TabIndex = 10;
-            lblEmployeeEndDate.Text = "label1";
             // 
             // cboMonth
             // 
             cboMonth.FormattingEnabled = true;
-            cboMonth.Location = new Point(27, 328);
+            cboMonth.Location = new Point(84, 12);
             cboMonth.Name = "cboMonth";
             cboMonth.Size = new Size(151, 28);
             cboMonth.TabIndex = 11;
+            cboMonth.SelectedIndexChanged += cboMonth_SelectedIndexChanged;
             // 
             // cboYear
             // 
             cboYear.FormattingEnabled = true;
-            cboYear.Location = new Point(206, 328);
+            cboYear.Location = new Point(314, 12);
             cboYear.Name = "cboYear";
             cboYear.Size = new Size(151, 28);
             cboYear.TabIndex = 12;
+            cboYear.SelectedIndexChanged += cboYear_SelectedIndexChanged;
             // 
             // tlpCelendar
             // 
             tlpCelendar.CellBorderStyle = TableLayoutPanelCellBorderStyle.Single;
             tlpCelendar.ColumnCount = 7;
-            tlpCelendar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857141F));
-            tlpCelendar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857141F));
-            tlpCelendar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857141F));
-            tlpCelendar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857141F));
-            tlpCelendar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857141F));
-            tlpCelendar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857141F));
-            tlpCelendar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 14.2857141F));
+            tlpCelendar.ColumnStyles.Add(new ColumnStyle());
+            tlpCelendar.ColumnStyles.Add(new ColumnStyle());
+            tlpCelendar.ColumnStyles.Add(new ColumnStyle());
+            tlpCelendar.ColumnStyles.Add(new ColumnStyle());
+            tlpCelendar.ColumnStyles.Add(new ColumnStyle());
+            tlpCelendar.ColumnStyles.Add(new ColumnStyle());
+            tlpCelendar.ColumnStyles.Add(new ColumnStyle());
             tlpCelendar.Controls.Add(lblSunday, 6, 0);
             tlpCelendar.Controls.Add(lblSaturday, 5, 0);
             tlpCelendar.Controls.Add(lblFriday, 4, 0);
@@ -188,126 +86,229 @@
             tlpCelendar.Controls.Add(lblWednesday, 2, 0);
             tlpCelendar.Controls.Add(lblTuesday, 1, 0);
             tlpCelendar.Controls.Add(lblMonday, 0, 0);
-            tlpCelendar.Location = new Point(27, 386);
+            tlpCelendar.GrowStyle = TableLayoutPanelGrowStyle.FixedSize;
+            tlpCelendar.Location = new Point(12, 73);
             tlpCelendar.Name = "tlpCelendar";
             tlpCelendar.RowCount = 7;
-            tlpCelendar.RowStyles.Add(new RowStyle(SizeType.Absolute, 35F));
-            tlpCelendar.RowStyles.Add(new RowStyle(SizeType.Percent, 16.6666679F));
-            tlpCelendar.RowStyles.Add(new RowStyle(SizeType.Percent, 16.6666679F));
-            tlpCelendar.RowStyles.Add(new RowStyle(SizeType.Percent, 16.6666679F));
-            tlpCelendar.RowStyles.Add(new RowStyle(SizeType.Percent, 16.6666679F));
-            tlpCelendar.RowStyles.Add(new RowStyle(SizeType.Percent, 16.6666679F));
-            tlpCelendar.RowStyles.Add(new RowStyle(SizeType.Percent, 16.6666679F));
-            tlpCelendar.Size = new Size(1281, 304);
+            tlpCelendar.RowStyles.Add(new RowStyle());
+            tlpCelendar.RowStyles.Add(new RowStyle());
+            tlpCelendar.RowStyles.Add(new RowStyle());
+            tlpCelendar.RowStyles.Add(new RowStyle());
+            tlpCelendar.RowStyles.Add(new RowStyle());
+            tlpCelendar.RowStyles.Add(new RowStyle());
+            tlpCelendar.RowStyles.Add(new RowStyle());
+            tlpCelendar.Size = new Size(1126, 531);
             tlpCelendar.TabIndex = 13;
             // 
             // lblSunday
             // 
             lblSunday.AutoSize = true;
-            lblSunday.Location = new Point(1096, 1);
+            lblSunday.BackColor = SystemColors.ActiveCaption;
+            lblSunday.Dock = DockStyle.Fill;
+            lblSunday.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSunday.Location = new Point(490, 1);
+            lblSunday.Margin = new Padding(0);
             lblSunday.Name = "lblSunday";
-            lblSunday.Size = new Size(70, 20);
+            lblSunday.Size = new Size(635, 25);
             lblSunday.TabIndex = 6;
             lblSunday.Text = "Chủ Nhật";
+            lblSunday.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblSaturday
             // 
             lblSaturday.AutoSize = true;
-            lblSaturday.Location = new Point(914, 1);
+            lblSaturday.BackColor = SystemColors.ActiveCaption;
+            lblSaturday.Dock = DockStyle.Fill;
+            lblSaturday.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblSaturday.Location = new Point(406, 1);
+            lblSaturday.Margin = new Padding(0);
             lblSaturday.Name = "lblSaturday";
-            lblSaturday.Size = new Size(62, 20);
+            lblSaturday.Size = new Size(83, 25);
             lblSaturday.TabIndex = 5;
             lblSaturday.Text = "Thứ Bảy";
+            lblSaturday.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblFriday
             // 
             lblFriday.AutoSize = true;
-            lblFriday.Location = new Point(732, 1);
+            lblFriday.BackColor = SystemColors.ActiveCaption;
+            lblFriday.Dock = DockStyle.Fill;
+            lblFriday.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblFriday.Location = new Point(323, 1);
+            lblFriday.Margin = new Padding(0);
             lblFriday.Name = "lblFriday";
-            lblFriday.Size = new Size(62, 20);
+            lblFriday.Size = new Size(82, 25);
             lblFriday.TabIndex = 4;
             lblFriday.Text = "Thứ Sáu";
+            lblFriday.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblThursday
             // 
             lblThursday.AutoSize = true;
-            lblThursday.Location = new Point(550, 1);
+            lblThursday.BackColor = SystemColors.ActiveCaption;
+            lblThursday.Dock = DockStyle.Fill;
+            lblThursday.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblThursday.Location = new Point(231, 1);
+            lblThursday.Margin = new Padding(0);
             lblThursday.Name = "lblThursday";
-            lblThursday.Size = new Size(70, 20);
+            lblThursday.Size = new Size(91, 25);
             lblThursday.TabIndex = 3;
             lblThursday.Text = "Thứ Năm";
+            lblThursday.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblWednesday
             // 
             lblWednesday.AutoSize = true;
-            lblWednesday.Location = new Point(368, 1);
+            lblWednesday.BackColor = SystemColors.ActiveCaption;
+            lblWednesday.Dock = DockStyle.Fill;
+            lblWednesday.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblWednesday.Location = new Point(156, 1);
+            lblWednesday.Margin = new Padding(0);
             lblWednesday.Name = "lblWednesday";
-            lblWednesday.Size = new Size(55, 20);
+            lblWednesday.Size = new Size(74, 25);
             lblWednesday.TabIndex = 2;
             lblWednesday.Text = "Thứ Tư";
+            lblWednesday.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblTuesday
             // 
             lblTuesday.AutoSize = true;
-            lblTuesday.Location = new Point(186, 1);
+            lblTuesday.BackColor = SystemColors.ActiveCaption;
+            lblTuesday.Dock = DockStyle.Fill;
+            lblTuesday.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTuesday.Location = new Point(82, 1);
+            lblTuesday.Margin = new Padding(0);
             lblTuesday.Name = "lblTuesday";
-            lblTuesday.Size = new Size(55, 20);
+            lblTuesday.Size = new Size(73, 25);
             lblTuesday.TabIndex = 1;
             lblTuesday.Text = "Thứ Ba";
+            lblTuesday.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblMonday
             // 
             lblMonday.AutoSize = true;
-            lblMonday.Location = new Point(4, 1);
+            lblMonday.BackColor = SystemColors.ActiveCaption;
+            lblMonday.Dock = DockStyle.Fill;
+            lblMonday.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblMonday.Location = new Point(1, 1);
+            lblMonday.Margin = new Padding(0);
             lblMonday.Name = "lblMonday";
-            lblMonday.Size = new Size(61, 20);
+            lblMonday.Size = new Size(80, 25);
             lblMonday.TabIndex = 0;
             lblMonday.Text = "Thứ Hai";
+            lblMonday.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = SystemColors.Control;
+            label1.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label1.Location = new Point(16, 12);
+            label1.Name = "label1";
+            label1.Size = new Size(62, 25);
+            label1.TabIndex = 14;
+            label1.Text = "Tháng";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = SystemColors.Control;
+            label2.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            label2.Location = new Point(256, 12);
+            label2.Name = "label2";
+            label2.Size = new Size(52, 25);
+            label2.TabIndex = 15;
+            label2.Text = "Năm";
+            label2.Click += label2_Click;
+            // 
+            // tableLayoutPanel1
+            // 
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.Controls.Add(lblAttendanceTotaWorkDays, 0, 0);
+            tableLayoutPanel1.Controls.Add(lblAttendanceTotalInTimeDays, 1, 0);
+            tableLayoutPanel1.Controls.Add(lblAttendanceTotalLateDays, 0, 1);
+            tableLayoutPanel1.Controls.Add(lblAttendanceTotalLeaveDays, 2, 0);
+            tableLayoutPanel1.Location = new Point(548, 12);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 1;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
+            tableLayoutPanel1.Size = new Size(419, 55);
+            tableLayoutPanel1.TabIndex = 16;
+            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
+            // 
+            // lblAttendanceTotaWorkDays
+            // 
+            lblAttendanceTotaWorkDays.AutoSize = true;
+            lblAttendanceTotaWorkDays.Location = new Point(3, 0);
+            lblAttendanceTotaWorkDays.Name = "lblAttendanceTotaWorkDays";
+            lblAttendanceTotaWorkDays.Size = new Size(191, 20);
+            lblAttendanceTotaWorkDays.TabIndex = 0;
+            lblAttendanceTotaWorkDays.Text = "lblAttendanceTotaWorkDay";
+            // 
+            // lblAttendanceTotalInTimeDays
+            // 
+            lblAttendanceTotalInTimeDays.AutoSize = true;
+            lblAttendanceTotalInTimeDays.Location = new Point(212, 0);
+            lblAttendanceTotalInTimeDays.Name = "lblAttendanceTotalInTimeDays";
+            lblAttendanceTotalInTimeDays.Size = new Size(50, 20);
+            lblAttendanceTotalInTimeDays.TabIndex = 1;
+            lblAttendanceTotalInTimeDays.Text = "label3";
+            // 
+            // lblAttendanceTotalLateDays
+            // 
+            lblAttendanceTotalLateDays.AutoSize = true;
+            lblAttendanceTotalLateDays.Location = new Point(212, 27);
+            lblAttendanceTotalLateDays.Name = "lblAttendanceTotalLateDays";
+            lblAttendanceTotalLateDays.Size = new Size(50, 20);
+            lblAttendanceTotalLateDays.TabIndex = 2;
+            lblAttendanceTotalLateDays.Text = "label3";
+            // 
+            // lblAttendanceTotalLeaveDays
+            // 
+            lblAttendanceTotalLeaveDays.AutoSize = true;
+            lblAttendanceTotalLeaveDays.Location = new Point(3, 27);
+            lblAttendanceTotalLeaveDays.Name = "lblAttendanceTotalLeaveDays";
+            lblAttendanceTotalLeaveDays.Size = new Size(50, 20);
+            lblAttendanceTotalLeaveDays.TabIndex = 4;
+            lblAttendanceTotalLeaveDays.Text = "label3";
+            // 
+            // btnCalSalary
+            // 
+            btnCalSalary.Location = new Point(1185, 12);
+            btnCalSalary.Name = "btnCalSalary";
+            btnCalSalary.Size = new Size(94, 29);
+            btnCalSalary.TabIndex = 17;
+            btnCalSalary.Text = "Tính Lương";
+            btnCalSalary.UseVisualStyleBackColor = true;
             // 
             // EmployeeInformation
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1345, 702);
+            ClientSize = new Size(1334, 569);
+            Controls.Add(btnCalSalary);
+            Controls.Add(tableLayoutPanel1);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(tlpCelendar);
             Controls.Add(cboYear);
             Controls.Add(cboMonth);
-            Controls.Add(lblEmployeeEndDate);
-            Controls.Add(lblEmployeeSalaryType);
-            Controls.Add(lblEmployeeHiredate);
-            Controls.Add(lblEmploeeEmail);
-            Controls.Add(lblEmployeePhoneNumber);
-            Controls.Add(lblEmployeeDepartment);
-            Controls.Add(lblEmployeeStatus);
-            Controls.Add(lblEmployeeTitle);
-            Controls.Add(lblEmployeeCode);
-            Controls.Add(lblEmployeeName);
-            Controls.Add(pbxEmployee);
             Name = "EmployeeInformation";
             Text = "EmployeeSchedule";
             Load += EmployeeInformation_Load;
-            cboMonth.SelectedIndexChanged += cboMonth_SelectedIndexChanged;
-            cboYear.SelectedIndexChanged += cboYear_SelectedIndexChanged;
-            ((System.ComponentModel.ISupportInitialize)pbxEmployee).EndInit();
             tlpCelendar.ResumeLayout(false);
             tlpCelendar.PerformLayout();
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private PictureBox pbxEmployee;
-        private Label lblEmployeeName;
-        private Label lblEmployeeCode;
-        private Label lblEmployeeTitle;
-        private Label lblEmployeeStatus;
-        private Label lblEmployeeDepartment;
-        private Label lblEmployeePhoneNumber;
-        private Label lblEmploeeEmail;
-        private Label lblEmployeeHiredate;
-        private Label lblEmployeeSalaryType;
-        private Label lblEmployeeEndDate;
         private ComboBox cboMonth;
         private ComboBox cboYear;
         private TableLayoutPanel tlpCelendar;
@@ -315,8 +316,16 @@
         private Label lblSaturday;
         private Label lblFriday;
         private Label lblThursday;
-        private Label lblWednesday;
         private Label lblTuesday;
         private Label lblMonday;
+        private Label label1;
+        private Label label2;
+        internal Label lblWednesday;
+        private TableLayoutPanel tableLayoutPanel1;
+        private Label lblAttendanceTotaWorkDays;
+        private Label lblAttendanceTotalInTimeDays;
+        private Label lblAttendanceTotalLateDays;
+        private Label lblAttendanceTotalLeaveDays;
+        private Button btnCalSalary;
     }
 }

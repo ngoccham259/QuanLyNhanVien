@@ -30,7 +30,6 @@
         {
             menuStrip1 = new MenuStrip();
             hoSoNhanVienToolStripMenuItem = new ToolStripMenuItem();
-            button1 = new Button();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -51,22 +50,11 @@
             hoSoNhanVienToolStripMenuItem.Text = "Hồ sơ nhân viên";
             hoSoNhanVienToolStripMenuItem.Click += hoSoNhanVienToolStripMenuItem_Click;
             // 
-            // button1
-            // 
-            button1.Location = new Point(1068, 307);
-            button1.Name = "button1";
-            button1.Size = new Size(94, 29);
-            button1.TabIndex = 2;
-            button1.Text = "Test Button";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1199, 623);
-            Controls.Add(button1);
             Controls.Add(menuStrip1);
             IsMdiContainer = true;
             MainMenuStrip = menuStrip1;
@@ -83,6 +71,5 @@
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem hoSoNhanVienToolStripMenuItem;
-        private Button button1;
     }
 }

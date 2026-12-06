@@ -14,6 +14,13 @@ namespace QuanLyNhanVien.Forms.Controls
         public AttendanceControl()
         {
             InitializeComponent();
+            tableLayoutPanel1.SetColumnSpan(lblCheckIn, 2);
+            tableLayoutPanel1.SetColumnSpan(lblCheckOut, 2);
+        }
+
+        public void setLblDayColor()
+        {
+            lblDay.ForeColor = Color.Red;
         }
 
         private void lblControlDateTime_Click(object sender, EventArgs e)
@@ -36,5 +43,44 @@ namespace QuanLyNhanVien.Forms.Controls
 
         }
 
+        public void SetData(TimeOnly? checkIn, TimeOnly? checkOut, int day, string status)
+        {
+            lblDay.Text = day.ToString();
+
+            lblCheckIn.Text = checkIn.HasValue
+                ? $"C-in: {checkIn.Value:HH:mm}"
+                : "C-in: --";
+
+            lblCheckOut.Text = checkOut.HasValue
+                ? $"C-out: {checkOut.Value:HH:mm}"
+                : "C-out: --";
+
+            lblStatus.Text = status!= null ? status : "";
+        }
+
+        private void lblControlCheckIn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCheckIn_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDay_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblStatus_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

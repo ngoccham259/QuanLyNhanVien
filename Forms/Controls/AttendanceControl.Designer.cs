@@ -28,86 +28,96 @@
         /// </summary>
         private void InitializeComponent()
         {
-            lblControlDateTime = new Label();
-            lblControlStatus = new Label();
-            lblControlCheckIn = new Label();
-            lblControlCheckOut = new Label();
-            lblControlCheckInTime = new Label();
-            lblControlCheckOutTime = new Label();
+            tableLayoutPanel1 = new TableLayoutPanel();
+            lblCheckIn = new Label();
+            lblDay = new Label();
+            lblCheckOut = new Label();
+            lblStatus = new Label();
+            tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
             // 
-            // lblControlDateTime
+            // tableLayoutPanel1
             // 
-            lblControlDateTime.AutoSize = true;
-            lblControlDateTime.Location = new Point(22, 17);
-            lblControlDateTime.Name = "lblControlDateTime";
-            lblControlDateTime.Size = new Size(45, 20);
-            lblControlDateTime.TabIndex = 0;
-            lblControlDateTime.Text = "DATE";
-            lblControlDateTime.Click += lblControlDateTime_Click;
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.Controls.Add(lblCheckIn, 0, 1);
+            tableLayoutPanel1.Controls.Add(lblDay, 0, 0);
+            tableLayoutPanel1.Controls.Add(lblCheckOut, 0, 2);
+            tableLayoutPanel1.Controls.Add(lblStatus, 1, 0);
+            tableLayoutPanel1.Dock = DockStyle.Fill;
+            tableLayoutPanel1.Location = new Point(0, 0);
+            tableLayoutPanel1.Name = "tableLayoutPanel1";
+            tableLayoutPanel1.RowCount = 3;
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tableLayoutPanel1.Size = new Size(420, 267);
+            tableLayoutPanel1.TabIndex = 0;
+            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
             // 
-            // lblControlStatus
+            // lblCheckIn
             // 
-            lblControlStatus.AutoSize = true;
-            lblControlStatus.Location = new Point(220, 17);
-            lblControlStatus.Name = "lblControlStatus";
-            lblControlStatus.Size = new Size(59, 20);
-            lblControlStatus.TabIndex = 1;
-            lblControlStatus.Text = "STATUS";
+            lblCheckIn.AutoSize = true;
+            lblCheckIn.Dock = DockStyle.Fill;
+            lblCheckIn.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblCheckIn.Location = new Point(3, 89);
+            lblCheckIn.Name = "lblCheckIn";
+            lblCheckIn.Size = new Size(204, 89);
+            lblCheckIn.TabIndex = 2;
+            lblCheckIn.Text = "label1";
+            lblCheckIn.Click += lblCheckIn_Click;
             // 
-            // lblControlCheckIn
+            // lblDay
             // 
-            lblControlCheckIn.AutoSize = true;
-            lblControlCheckIn.Location = new Point(22, 96);
-            lblControlCheckIn.Name = "lblControlCheckIn";
-            lblControlCheckIn.Size = new Size(50, 20);
-            lblControlCheckIn.TabIndex = 2;
-            lblControlCheckIn.Text = "label1";
+            lblDay.AutoSize = true;
+            lblDay.Dock = DockStyle.Fill;
+            lblDay.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblDay.Location = new Point(3, 0);
+            lblDay.Name = "lblDay";
+            lblDay.Size = new Size(204, 89);
+            lblDay.TabIndex = 3;
+            lblDay.Text = "label1";
+            lblDay.Click += lblDay_Click;
             // 
-            // lblControlCheckOut
+            // lblCheckOut
             // 
-            lblControlCheckOut.AutoSize = true;
-            lblControlCheckOut.Location = new Point(22, 156);
-            lblControlCheckOut.Name = "lblControlCheckOut";
-            lblControlCheckOut.Size = new Size(50, 20);
-            lblControlCheckOut.TabIndex = 3;
-            lblControlCheckOut.Text = "label1";
-            lblControlCheckOut.Click += lblControlCheckOut_Click;
+            lblCheckOut.AutoSize = true;
+            lblCheckOut.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblCheckOut.Location = new Point(3, 178);
+            lblCheckOut.Name = "lblCheckOut";
+            lblCheckOut.Size = new Size(51, 20);
+            lblCheckOut.TabIndex = 6;
+            lblCheckOut.Text = "label2";
             // 
-            // lblControlCheckInTime
+            // lblStatus
             // 
-            lblControlCheckInTime.AutoSize = true;
-            lblControlCheckInTime.Location = new Point(220, 96);
-            lblControlCheckInTime.Name = "lblControlCheckInTime";
-            lblControlCheckInTime.Size = new Size(50, 20);
-            lblControlCheckInTime.TabIndex = 4;
-            lblControlCheckInTime.Text = "label1";
-            lblControlCheckInTime.Click += label1_Click;
-            // 
-            // lblControlCheckOutTime
-            // 
-            lblControlCheckOutTime.AutoSize = true;
-            lblControlCheckOutTime.Location = new Point(220, 156);
-            lblControlCheckOutTime.Name = "lblControlCheckOutTime";
-            lblControlCheckOutTime.Size = new Size(50, 20);
-            lblControlCheckOutTime.TabIndex = 5;
-            lblControlCheckOutTime.Text = "label1";
-            lblControlCheckOutTime.Click += lblControlCheckOutTime_Click;
+            lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblStatus.AutoSize = true;
+            lblStatus.BackColor = Color.LightGray;
+            lblStatus.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
+            lblStatus.Location = new Point(363, 5);
+            lblStatus.Margin = new Padding(3, 5, 7, 0);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Padding = new Padding(1);
+            lblStatus.Size = new Size(50, 22);
+            lblStatus.TabIndex = 4;
+            lblStatus.Text = "label1";
+            lblStatus.TextAlign = ContentAlignment.MiddleRight;
+            lblStatus.Click += lblStatus_Click;
             // 
             // AttendanceControl
             // 
+            AccessibleRole = AccessibleRole.SplitButton;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(lblControlCheckOutTime);
-            Controls.Add(lblControlCheckInTime);
-            Controls.Add(lblControlCheckOut);
-            Controls.Add(lblControlCheckIn);
-            Controls.Add(lblControlStatus);
-            Controls.Add(lblControlDateTime);
+            Controls.Add(tableLayoutPanel1);
+            Margin = new Padding(0);
             Name = "AttendanceControl";
-            Size = new Size(345, 267);
+            Size = new Size(420, 267);
+            tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -118,5 +128,10 @@
         private Label lblControlCheckOut;
         private Label lblControlCheckInTime;
         private Label lblControlCheckOutTime;
+        private TableLayoutPanel tableLayoutPanel1;
+        private Label lblCheckIn;
+        private Label lblDay;
+        private Label lblStatus;
+        private Label lblCheckOut;
     }
 }
