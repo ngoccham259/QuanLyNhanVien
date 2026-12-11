@@ -25,5 +25,26 @@ namespace QuanLyNhanVien
         {
 
         }
+
+        private void mnuLoaiKTKL_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new FormLoaiKTKL());
+        }
+
+        private void mnuKTKL_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new FormKhenThuongKyLuat());
+        }
+        private void MoFormCon(Form frm)
+        {
+            foreach (Form f in this.MdiChildren)
+                if (f.GetType() == frm.GetType()) f.Close();
+
+            frm.MdiParent = this;
+            frm.FormBorderStyle = FormBorderStyle.None;
+            frm.Dock = DockStyle.Fill;
+            frm.Show();
+            frm.BringToFront();
+        }
     }
 }
