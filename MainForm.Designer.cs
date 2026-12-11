@@ -30,13 +30,16 @@
         {
             menuStrip1 = new MenuStrip();
             hoSoNhanVienToolStripMenuItem = new ToolStripMenuItem();
+            khenThưởngKỷLuậtToolStripMenuItem = new ToolStripMenuItem();
+            mnuLoaiKTKL = new ToolStripMenuItem();
+            mnuKTKL = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // menuStrip1
             // 
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { hoSoNhanVienToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { hoSoNhanVienToolStripMenuItem, khenThưởngKỷLuậtToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1199, 28);
@@ -49,6 +52,27 @@
             hoSoNhanVienToolStripMenuItem.Size = new Size(129, 24);
             hoSoNhanVienToolStripMenuItem.Text = "Hồ sơ nhân viên";
             hoSoNhanVienToolStripMenuItem.Click += hoSoNhanVienToolStripMenuItem_Click;
+            // 
+            // khenThưởngKỷLuậtToolStripMenuItem
+            // 
+            khenThưởngKỷLuậtToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { mnuLoaiKTKL, mnuKTKL });
+            khenThưởngKỷLuậtToolStripMenuItem.Name = "khenThưởngKỷLuậtToolStripMenuItem";
+            khenThưởngKỷLuậtToolStripMenuItem.Size = new Size(159, 24);
+            khenThưởngKỷLuậtToolStripMenuItem.Text = "Khen thưởng/Kỷ luật";
+            // 
+            // mnuLoaiKTKL
+            // 
+            mnuLoaiKTKL.Name = "mnuLoaiKTKL";
+            mnuLoaiKTKL.Size = new Size(304, 26);
+            mnuLoaiKTKL.Text = "Loại Khen thưởng/Kỷ luật";
+            mnuLoaiKTKL.Click += mnuLoaiKTKL_Click;
+            // 
+            // mnuKTKL
+            // 
+            mnuKTKL.Name = "mnuKTKL";
+            mnuKTKL.Size = new Size(304, 26);
+            mnuKTKL.Text = "Quyết định Khen thưởng/Kỷ luật";
+            mnuKTKL.Click += mnuKTKL_Click;
             // 
             // MainForm
             // 
@@ -71,5 +95,8 @@
 
         private MenuStrip menuStrip1;
         private ToolStripMenuItem hoSoNhanVienToolStripMenuItem;
+        private ToolStripMenuItem khenThưởngKỷLuậtToolStripMenuItem;
+        private ToolStripMenuItem mnuLoaiKTKL;
+        private ToolStripMenuItem mnuKTKL;
     }
 }
