@@ -19,7 +19,6 @@ namespace QuanLyNhanVien
                 using (SqlConnection conn = factory.GetSqlConnection())
                 {
                     conn.Open();
-                    MessageBox.Show("Connected successfully!");
                 }
 
                 Application.Run(new MainForm());

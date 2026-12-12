@@ -5,24 +5,19 @@ namespace QuanLyNhanVien
 {
     public partial class MainForm : Form
     {
-        HoSoNhanVien frmHoSoNhanVien;
-        EmployeeInformation employeeInformation;
+        HoSoNhanVien hoSoNhanVien;
+        SalaryCalulate salaryCalulate;
+
         public MainForm()
         {
             InitializeComponent();
+
+            this.IsMdiContainer = true;
         }
 
         private void hoSoNhanVienToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            //Nếu form chưa tồn tại thì khởi tạo
-            if (employeeInformation == null || employeeInformation.IsDisposed)
-            {
-                employeeInformation = new EmployeeInformation();
-                employeeInformation.MdiParent = this; //Đặt form con thuộc form cha
-                employeeInformation.Dock = DockStyle.Fill;
-            }
-            employeeInformation.Show();
-            employeeInformation.BringToFront(); //Đưa form con lên trên cùng
+            MoFormCon(ref hoSoNhanVien);
         }
 
         private void MainForm_Load(object sender, EventArgs e)
@@ -30,27 +25,57 @@ namespace QuanLyNhanVien
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void khenThuongKyLuatToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            EmployeeRepository repository = new EmployeeRepository();
+        }
 
-            var employee = repository.getEmployeeInformation("NV001");
+        private void luongNhanVienToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            MoFormCon(ref salaryCalulate);
+        }
 
-            if (employee == null)
+        private void mnuLoaiKTKL_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new FormLoaiKTKL());
+        }
+
+        private void mnuKTKL_Click(object sender, EventArgs e)
+        {
+            MoFormCon(new FormKhenThuongKyLuat());
+        }
+
+        private void MoFormCon<T>(ref T form) where T : Form, new()
+        {
+            if (form == null || form.IsDisposed)
             {
-                MessageBox.Show("Không tìm thấy nhân viên!");
-                return;
+                form = new T();
             }
 
-            MessageBox.Show(
-                $"Name: {employee.FullName}\n" +
-                $"Code: {employee.Code}\n" +
-                $"Gender: {employee.gender}\n" +
-                $"Phone: {employee.PhoneNumber}\n" +
-                $"Email: {employee.Email}\n" +
-                $"DOB: {employee.DateOfBirth}\n" +
-                $"Department: {employee.Department}"
-            );
+            form.MdiParent = this;
+            form.FormBorderStyle = FormBorderStyle.None;
+            form.Dock = DockStyle.Fill;
+
+            form.Show();
+            form.BringToFront();
+        }
+
+        private void MoFormCon(Form frm)
+        {
+            foreach (Form f in this.MdiChildren)
+            {
+                if (f.GetType() == frm.GetType())
+                {
+                    frm.Dispose();
+                    f.BringToFront();
+                    return;
+                }
+            }
+
+            frm.MdiParent = this;
+            frm.FormBorderStyle = FormBorderStyle.None;
+            frm.Dock = DockStyle.Fill;
+            frm.Show();
+            frm.BringToFront();
         }
     }
 }

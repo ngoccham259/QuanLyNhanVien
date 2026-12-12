@@ -1,6 +1,8 @@
-﻿using QuanLyNhanVien.Data;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using QuanLyNhanVien.Data;
 using QuanLyNhanVien.Models;
-using Microsoft.Data.SqlClient;
+using QuanLyNhanVien.Models.Entities;
 using System.Data;
 
 namespace QuanLyNhanVien.Repositories
@@ -9,111 +11,63 @@ namespace QuanLyNhanVien.Repositories
     
     internal class AttendanceEmployeeRepository
     {
-        private ConnectionFactory connectionFactory = new ConnectionFactory();
+        private AppDbContextFactory AppDbContextFactory = new AppDbContextFactory();
 
-        public List<EmployeeAttendance> getEmployeeAttendanceById(int employeeId)
+        public List<AttendanceDailySummary> getEmployeeAttendanceById(int employeeId, int year, int month)
         {
-            List<EmployeeAttendance> employeeAttendances = new List<EmployeeAttendance>();
+            List<AttendanceDailySummary> attendanceDailySummaries = new List<AttendanceDailySummary>();
 
-            string query = @"
-                SELECT
-                A.WorkDate,
-                A.FirstIn,
-                A.LastOut,
-                A.RegularMinutes,
-                A.LateMinutes,
-                A.AttendanceStatus,
-                A.OvertimeMinutes
-                FROM AttendanceDailySummaries A
-                WHERE A.EmployeeID = @EmployeeId;
-            ";
+            DateOnly startDate = new DateOnly(year, month, 1);
+            DateOnly endDate = startDate.AddMonths(1);
 
-            using (SqlConnection conn = connectionFactory.GetSqlConnection())
-            {
-                using (SqlCommand command = new SqlCommand(query, conn))
+            using (var context = AppDbContextFactory.CreateDbContext()) {
+                List<AttendanceDailySummary> attendances = context.AttendanceDailySummaries
+                .Where(a =>
+                    a.EmployeeId == employeeId &&
+                    a.WorkDate >= startDate &&
+                    a.WorkDate < endDate)
+                .Select(a => new AttendanceDailySummary
                 {
-                    command.Parameters.AddWithValue("@EmployeeId", employeeId);
-
-                    conn.Open();
-
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            EmployeeAttendance employeeAttendance = new EmployeeAttendance
-                            {
-                                Date = DateOnly.FromDateTime((DateTime)reader["WorkDate"]),
-                                CheckInTime = reader["FirstIn"] == DBNull.Value
-                                    ? null
-                                    : TimeOnly.FromDateTime((DateTime)reader["FirstIn"]),
-
-                                                                CheckOutTime = reader["LastOut"] == DBNull.Value
-                                    ? null
-                                    : TimeOnly.FromDateTime((DateTime)reader["LastOut"]),
-                                RegularMinute = (int)reader["RegularMinutes"],
-                                LateMinute = (int)reader["LateMinutes"],
-                                OvertimeMinute = (int)reader["OvertimeMinutes"],
-                                Status = reader["AttendanceStatus"].ToString()
-                            };
-
-                            employeeAttendances.Add(employeeAttendance);
-                        }
-           
-                    }
-
-                }
-                return employeeAttendances;
-            }
+                    WorkDate = a.WorkDate,
+                    FirstIn = a.FirstIn,
+                    LastOut = a.LastOut,
+                    AttendanceStatus = a.AttendanceStatus
+                })
+                .ToList();
+                attendanceDailySummaries = attendances;
+            };
+            return attendanceDailySummaries;
         }
 
-        public SummaryAttendance getSummaryAttendance(int employeeId)
+        public SummaryAttendance getSummaryAttendance(int employeeId, DateTime workDate)
         {
-            SummaryAttendance summaryAttendance;
+      
 
-            string query = @"
-            SELECT
-                COUNT(
-                    CASE
-                        WHEN A.AttendanceStatus <> 'DAY_OFF' THEN 1
-                    END
-                ) AS TotalWorkDays,
-                COUNT(
-                    CASE
-                        WHEN A.AttendanceStatus = 'LATE' THEN 1
-                    END
-                ) AS TotalLateDays,
-                COUNT(
-                    CASE
-                        WHEN A.AttendanceStatus = 'LEAVE' THEN 1
-                    END
-                ) AS TotalLeaveDays,
-                COUNT(
-                    CASE
-                        WHEN A.AttendanceStatus = 'PRESENT' THEN 1
-                    END
-                ) AS TotalInTimeDays
-            FROM AttendanceDailySummaries A WHERE A.EmployeeId = @EmployeeId;";
-
-            using (SqlConnection conn = connectionFactory.GetSqlConnection())
+            using (var context = AppDbContextFactory.CreateDbContext())
             {
-                using (SqlCommand command = new SqlCommand(query, conn))
+                var result = context.AttendanceDailySummaries
+                .Where(a =>
+                    a.EmployeeId == employeeId &&
+                    a.WorkDate.Month == workDate.Month &&
+                    a.WorkDate.Year == workDate.Year)
+                .GroupBy(a => 1)
+                .Select(g => new
                 {
-                    command.Parameters.AddWithValue("@EmployeeId", employeeId);
-                    conn.Open();
-                    using (SqlDataReader reader = command.ExecuteReader())
-                    {
-                        reader.Read();
-                        summaryAttendance = new SummaryAttendance
-                        {
-                            InTimeDays = (int)reader["TotalInTimeDays"],
-                            WorkDays = (int)reader["TotalWorkDays"],
-                            LateDays = (int)reader["TotalLateDays"],
-                            LeaveDays = (int)reader["TotalLeaveDays"]
-                        };
-                    }
-                }
+                    TotalWorkDays = g.Count(a => a.AttendanceStatus != "DAY_OFF"),
+                    TotalLateDays = g.Count(a => a.AttendanceStatus == "LATE"),
+                    TotalLeaveDays = g.Count(a => a.AttendanceStatus == "LEAVE"),
+                    TotalInTimeDays = g.Count(a => a.AttendanceStatus == "PRESENT")
+                })
+                .FirstOrDefault();
+
+                return new SummaryAttendance
+                {
+                    WorkDays = result?.TotalWorkDays ?? 0,
+                    LateDays = result?.TotalLateDays ?? 0,
+                    LeaveDays = result?.TotalLeaveDays ?? 0,
+                    InTimeDays = result?.TotalInTimeDays ?? 0
+                };
             }
-            return summaryAttendance;
         }
 
     }

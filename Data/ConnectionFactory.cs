@@ -9,7 +9,7 @@ namespace QuanLyNhanVien.Data
     {
         private string connectionString =
             @"Data Source=localhost\MSSQLSERVER01;
-              Initial Catalog=QuanLyNhanVien;
+              Initial Catalog=QLNV;
               Integrated Security=True;
               Encrypt=True;
               TrustServerCertificate=True;";

@@ -28,33 +28,33 @@
         /// </summary>
         private void InitializeComponent()
         {
-            tableLayoutPanel1 = new TableLayoutPanel();
+            tlpTable = new TableLayoutPanel();
             lblCheckIn = new Label();
             lblDay = new Label();
             lblCheckOut = new Label();
             lblStatus = new Label();
-            tableLayoutPanel1.SuspendLayout();
+            tlpTable.SuspendLayout();
             SuspendLayout();
             // 
-            // tableLayoutPanel1
+            // tlpTable
             // 
-            tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.Controls.Add(lblCheckIn, 0, 1);
-            tableLayoutPanel1.Controls.Add(lblDay, 0, 0);
-            tableLayoutPanel1.Controls.Add(lblCheckOut, 0, 2);
-            tableLayoutPanel1.Controls.Add(lblStatus, 1, 0);
-            tableLayoutPanel1.Dock = DockStyle.Fill;
-            tableLayoutPanel1.Location = new Point(0, 0);
-            tableLayoutPanel1.Name = "tableLayoutPanel1";
-            tableLayoutPanel1.RowCount = 3;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel1.Size = new Size(420, 267);
-            tableLayoutPanel1.TabIndex = 0;
-            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
+            tlpTable.ColumnCount = 2;
+            tlpTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tlpTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tlpTable.Controls.Add(lblCheckIn, 0, 1);
+            tlpTable.Controls.Add(lblDay, 0, 0);
+            tlpTable.Controls.Add(lblCheckOut, 0, 2);
+            tlpTable.Controls.Add(lblStatus, 1, 0);
+            tlpTable.Dock = DockStyle.Fill;
+            tlpTable.Location = new Point(0, 0);
+            tlpTable.Name = "tlpTable";
+            tlpTable.RowCount = 3;
+            tlpTable.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tlpTable.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tlpTable.RowStyles.Add(new RowStyle(SizeType.Percent, 33.3333321F));
+            tlpTable.Size = new Size(420, 267);
+            tlpTable.TabIndex = 0;
+            tlpTable.Paint += tableLayoutPanel1_Paint;
             // 
             // lblCheckIn
             // 
@@ -111,12 +111,12 @@
             AccessibleRole = AccessibleRole.SplitButton;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(tableLayoutPanel1);
+            Controls.Add(tlpTable);
             Margin = new Padding(0);
             Name = "AttendanceControl";
             Size = new Size(420, 267);
-            tableLayoutPanel1.ResumeLayout(false);
-            tableLayoutPanel1.PerformLayout();
+            tlpTable.ResumeLayout(false);
+            tlpTable.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -128,7 +128,7 @@
         private Label lblControlCheckOut;
         private Label lblControlCheckInTime;
         private Label lblControlCheckOutTime;
-        private TableLayoutPanel tableLayoutPanel1;
+        private TableLayoutPanel tlpTable;
         private Label lblCheckIn;
         private Label lblDay;
         private Label lblStatus;

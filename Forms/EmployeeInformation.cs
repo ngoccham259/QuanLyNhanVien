@@ -1,5 +1,6 @@
 ﻿using QuanLyNhanVien.Forms.Controls;
 using QuanLyNhanVien.Models;
+using QuanLyNhanVien.Models.Entities;
 using QuanLyNhanVien.Repositories;
 using System;
 using System.Collections.Generic;
@@ -15,8 +16,11 @@ namespace QuanLyNhanVien.Forms
     {
         private AttendanceEmployeeRepository attendanceEmployeeRepository = new AttendanceEmployeeRepository();
         private DateTime currentTime = DateTime.Today;
-        public EmployeeInformation()
+
+        private int EmpId;
+        public EmployeeInformation(int EmployeeId)
         {
+            EmpId = EmployeeId;
             InitializeComponent();
             SetupCalendar();
         }
@@ -53,12 +57,14 @@ namespace QuanLyNhanVien.Forms
             cboMonth.SelectedItem = DateTime.Today.Month;
             cboYear.SelectedItem = DateTime.Today.Year;
 
-            reload(1);
+            reload(EmpId);
         }
 
         private void loadAttendanceSummary(int EmployeeId)
         {
-            SummaryAttendance summaryAttendance = attendanceEmployeeRepository.getSummaryAttendance(EmployeeId);
+            DateTime tmpDate = new DateTime((int)cboYear.SelectedItem, (int)cboMonth.SelectedItem, 1);
+
+            SummaryAttendance summaryAttendance = attendanceEmployeeRepository.getSummaryAttendance(EmployeeId, tmpDate);
 
             lblAttendanceTotalInTimeDays.Text = "Đúng giờ: " + summaryAttendance.InTimeDays;
             lblAttendanceTotalLateDays.Text = "Đi muộn: " + summaryAttendance.LateDays;
@@ -78,12 +84,12 @@ namespace QuanLyNhanVien.Forms
             int year = (int)cboYear.SelectedItem;
 
             // 1. Truy vấn dữ liệu chấm công
-            List<EmployeeAttendance> attendances =
-                attendanceEmployeeRepository.getEmployeeAttendanceById(EmployeeId);
+            List<AttendanceDailySummary> attendances =
+                attendanceEmployeeRepository.getEmployeeAttendanceById(EmployeeId, year, month);
 
             // 2. Chuyển List thành Dictionary để tìm dữ liệu theo ngày nhanh hơn
-            Dictionary<DateOnly, EmployeeAttendance> attendanceDict =
-                attendances.ToDictionary(x => x.Date);
+            Dictionary<DateOnly, AttendanceDailySummary> attendanceDict =
+                attendances.ToDictionary(x => x.WorkDate);
 
             DateTime firstDay = new DateTime(year, month, 1);
 
@@ -104,15 +110,33 @@ namespace QuanLyNhanVien.Forms
                 AttendanceControl attendanceControl = new AttendanceControl();
                 attendanceControl.Dock = DockStyle.Fill;
 
+                // Lưu thông tin để sử dụng khi click
+                attendanceControl.EmployeeId = EmployeeId;
+                attendanceControl.AttendanceDate = currentDate;
+                attendanceControl.Click += AttendanceControl_Click;
+                attendanceControl.AttendanceClicked += AttendanceControl_Click;
+
                 if (column == 5 || column == 6)
                 {
                     attendanceControl.setLblDayColor();
                 }
 
-                if (attendanceDict.TryGetValue(currentDate, out EmployeeAttendance attendance))
+                if (attendanceDict.TryGetValue(currentDate, out AttendanceDailySummary attendance))
                 {
-                    attendanceControl.SetData(attendance.CheckInTime, attendance.CheckOutTime, day, attendance.Status);
+                    attendanceControl.SetData(
+                        attendance.FirstIn.HasValue
+                            ? TimeOnly.FromDateTime(attendance.FirstIn.Value)
+                            : null,
+
+                        attendance.LastOut.HasValue
+                            ? TimeOnly.FromDateTime(attendance.LastOut.Value)
+                            : null,
+
+                        day,
+                        attendance.AttendanceStatus
+                    );
                 }
+
                 else
                 {
                     attendanceControl.SetData(null, null, day, null);
@@ -128,7 +152,7 @@ namespace QuanLyNhanVien.Forms
             if (cboMonth.SelectedItem != null &&
                 cboYear.SelectedItem != null)
             {
-                reload(1);
+                reload(EmpId);
             }
         }
 
@@ -137,7 +161,7 @@ namespace QuanLyNhanVien.Forms
             if (cboMonth.SelectedItem != null &&
                 cboYear.SelectedItem != null)
             {
-                reload(1);
+                reload(EmpId);
             }
         }
 
@@ -177,6 +201,37 @@ namespace QuanLyNhanVien.Forms
         {
             loadCalendar(employeeId);
             loadAttendanceSummary(employeeId);
+        }
+
+        private void tlpCelendar_DoubleClick(object sender, EventArgs e)
+        {
+            //TableLayoutPanelCellPosition cell =
+            //tlpCelendar.GetCellPosition(e.Location);
+
+            //int column = cell.Column;
+            //int row = cell.Row;
+        }
+
+        private void tlpCelendar_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AttendanceControl_Click(object sender, EventArgs e)
+        {
+            if (sender is not AttendanceControl control)
+                return;
+
+            using (AttendanceEdit form = new AttendanceEdit(
+                control.EmployeeId,
+                control.AttendanceDate))
+            {
+                if (form.ShowDialog() == DialogResult.OK)
+                {
+                    loadCalendar(control.EmployeeId);
+                    loadAttendanceSummary(control.EmployeeId);
+                }
+            }
         }
     }
 }

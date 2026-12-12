@@ -5,18 +5,34 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using QuanLyNhanVien.Forms;
 
 namespace QuanLyNhanVien.Forms.Controls
 {
     public partial class AttendanceControl : UserControl
     {
+        public event EventHandler AttendanceClicked;
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public int EmployeeId { get; set; }
+
+        [Browsable(false)]
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        public DateOnly AttendanceDate { get; set; }
 
         public AttendanceControl()
         {
             InitializeComponent();
-            tableLayoutPanel1.SetColumnSpan(lblCheckIn, 2);
-            tableLayoutPanel1.SetColumnSpan(lblCheckOut, 2);
+            tlpTable.SetColumnSpan(lblCheckIn, 2);
+            tlpTable.SetColumnSpan(lblCheckOut, 2);
+            foreach (Control control in tlpTable.Controls)
+            {
+                control.Click += (s, e) =>
+                    AttendanceClicked?.Invoke(this, EventArgs.Empty);
+            }
         }
+
 
         public void setLblDayColor()
         {
@@ -55,7 +71,7 @@ namespace QuanLyNhanVien.Forms.Controls
                 ? $"C-out: {checkOut.Value:HH:mm}"
                 : "C-out: --";
 
-            lblStatus.Text = status!= null ? status : "";
+            lblStatus.Text = status != null ? status : "";
         }
 
         private void lblControlCheckIn_Click(object sender, EventArgs e)

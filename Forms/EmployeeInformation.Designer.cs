@@ -45,7 +45,6 @@
             lblAttendanceTotalInTimeDays = new Label();
             lblAttendanceTotalLateDays = new Label();
             lblAttendanceTotalLeaveDays = new Label();
-            btnCalSalary = new Button();
             tlpCelendar.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             SuspendLayout();
@@ -99,6 +98,8 @@
             tlpCelendar.RowStyles.Add(new RowStyle());
             tlpCelendar.Size = new Size(1126, 531);
             tlpCelendar.TabIndex = 13;
+            tlpCelendar.Click += tlpCelendar_Click;
+            tlpCelendar.DoubleClick += tlpCelendar_DoubleClick;
             // 
             // lblSunday
             // 
@@ -243,54 +244,56 @@
             // lblAttendanceTotaWorkDays
             // 
             lblAttendanceTotaWorkDays.AutoSize = true;
+            lblAttendanceTotaWorkDays.BackColor = SystemColors.AppWorkspace;
+            lblAttendanceTotaWorkDays.Dock = DockStyle.Fill;
+            lblAttendanceTotaWorkDays.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblAttendanceTotaWorkDays.Location = new Point(3, 0);
             lblAttendanceTotaWorkDays.Name = "lblAttendanceTotaWorkDays";
-            lblAttendanceTotaWorkDays.Size = new Size(191, 20);
+            lblAttendanceTotaWorkDays.Size = new Size(203, 27);
             lblAttendanceTotaWorkDays.TabIndex = 0;
             lblAttendanceTotaWorkDays.Text = "lblAttendanceTotaWorkDay";
             // 
             // lblAttendanceTotalInTimeDays
             // 
             lblAttendanceTotalInTimeDays.AutoSize = true;
+            lblAttendanceTotalInTimeDays.BackColor = SystemColors.AppWorkspace;
+            lblAttendanceTotalInTimeDays.Dock = DockStyle.Fill;
+            lblAttendanceTotalInTimeDays.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblAttendanceTotalInTimeDays.Location = new Point(212, 0);
             lblAttendanceTotalInTimeDays.Name = "lblAttendanceTotalInTimeDays";
-            lblAttendanceTotalInTimeDays.Size = new Size(50, 20);
+            lblAttendanceTotalInTimeDays.Size = new Size(204, 27);
             lblAttendanceTotalInTimeDays.TabIndex = 1;
             lblAttendanceTotalInTimeDays.Text = "label3";
             // 
             // lblAttendanceTotalLateDays
             // 
             lblAttendanceTotalLateDays.AutoSize = true;
+            lblAttendanceTotalLateDays.BackColor = SystemColors.AppWorkspace;
+            lblAttendanceTotalLateDays.Dock = DockStyle.Fill;
+            lblAttendanceTotalLateDays.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblAttendanceTotalLateDays.Location = new Point(212, 27);
             lblAttendanceTotalLateDays.Name = "lblAttendanceTotalLateDays";
-            lblAttendanceTotalLateDays.Size = new Size(50, 20);
+            lblAttendanceTotalLateDays.Size = new Size(204, 28);
             lblAttendanceTotalLateDays.TabIndex = 2;
             lblAttendanceTotalLateDays.Text = "label3";
             // 
             // lblAttendanceTotalLeaveDays
             // 
             lblAttendanceTotalLeaveDays.AutoSize = true;
+            lblAttendanceTotalLeaveDays.BackColor = SystemColors.ButtonShadow;
+            lblAttendanceTotalLeaveDays.Dock = DockStyle.Fill;
+            lblAttendanceTotalLeaveDays.Font = new Font("Segoe UI", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
             lblAttendanceTotalLeaveDays.Location = new Point(3, 27);
             lblAttendanceTotalLeaveDays.Name = "lblAttendanceTotalLeaveDays";
-            lblAttendanceTotalLeaveDays.Size = new Size(50, 20);
+            lblAttendanceTotalLeaveDays.Size = new Size(203, 28);
             lblAttendanceTotalLeaveDays.TabIndex = 4;
             lblAttendanceTotalLeaveDays.Text = "label3";
-            // 
-            // btnCalSalary
-            // 
-            btnCalSalary.Location = new Point(1185, 12);
-            btnCalSalary.Name = "btnCalSalary";
-            btnCalSalary.Size = new Size(94, 29);
-            btnCalSalary.TabIndex = 17;
-            btnCalSalary.Text = "Tính Lương";
-            btnCalSalary.UseVisualStyleBackColor = true;
             // 
             // EmployeeInformation
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1334, 569);
-            Controls.Add(btnCalSalary);
+            ClientSize = new Size(1144, 569);
             Controls.Add(tableLayoutPanel1);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -298,7 +301,7 @@
             Controls.Add(cboYear);
             Controls.Add(cboMonth);
             Name = "EmployeeInformation";
-            Text = "EmployeeSchedule";
+            Text = "Lịch Chấm Công";
             Load += EmployeeInformation_Load;
             tlpCelendar.ResumeLayout(false);
             tlpCelendar.PerformLayout();
@@ -326,6 +329,5 @@
         private Label lblAttendanceTotalInTimeDays;
         private Label lblAttendanceTotalLateDays;
         private Label lblAttendanceTotalLeaveDays;
-        private Button btnCalSalary;
     }
 }
