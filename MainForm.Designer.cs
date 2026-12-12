@@ -54,6 +54,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(255, 192, 192);
             ClientSize = new Size(1199, 623);
             Controls.Add(menuStrip1);
             IsMdiContainer = true;

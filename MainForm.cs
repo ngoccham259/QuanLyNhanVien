@@ -6,6 +6,7 @@ namespace QuanLyNhanVien
         public MainForm()
         {
             InitializeComponent();
+            this.BackColor = Color.LightBlue;
         }
 
         private void hoSoNhanVienToolStripMenuItem_Click(object sender, EventArgs e)
