@@ -140,7 +140,7 @@ namespace QuanLyNhanVien
             cboNhanVien.SelectedValue = qd.MaNv;
             cboLoai.SelectedValue = qd.MaLoai;   // sự kiện này điền mức tiền mặc định...
             numSoTien.Value = qd.SoTien;         // ...nên gán lại số tiền thật sau đó
-            dtpNgayQD.Value = new DateTime(qd.NgayQd.Year, qd.NgayQd.Month, qd.NgayQd.Year);
+            dtpNgayQD.Value = new DateTime(qd.NgayQd.Year, qd.NgayQd.Month, qd.NgayQd.Day);
             numThang.Value = qd.ThangApDung;
             numNam.Value = qd.NamApDung;
             txtLyDo.Text = qd.LyDo;
