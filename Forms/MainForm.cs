@@ -22,7 +22,7 @@ namespace QuanLyNhanVien
 
         private void MainForm_Load(object sender, EventArgs e)
         {
-
+            MoFormCon(ref hoSoNhanVien);
         }
 
         private void khenThuongKyLuatToolStripMenuItem_Click(object sender, EventArgs e)

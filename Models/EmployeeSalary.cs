@@ -32,8 +32,6 @@ namespace QuanLyNhanVien.Models
 
         public double OvertimeSalary {  get; set; }
 
-        public double TotalPaidLeaveHours { get; set; }
-
         public List<int> PromotionDisciplines { get; set; }
 
         public List<int> DeductionDisciplines { get; set; }

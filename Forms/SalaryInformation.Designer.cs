@@ -106,7 +106,7 @@
             label9.Name = "label9";
             label9.Size = new Size(153, 20);
             label9.TabIndex = 8;
-            label9.Text = "Số Phút Sau Trọng Số:";;
+            label9.Text = "Số Phút Sau Trọng Số:";
             // 
             // label10
             // 
@@ -236,7 +236,6 @@
             // groupBox4
             // 
             groupBox4.Controls.Add(lblNote);
-            groupBox4.Controls.Add(btnCancel);
             groupBox4.Controls.Add(lblTotalSalary);
             groupBox4.Controls.Add(lblOvertimeSalary);
             groupBox4.Controls.Add(lbl);
@@ -270,9 +269,9 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(636, 172);
+            btnCancel.Location = new Point(600, 484);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(94, 29);
+            btnCancel.Size = new Size(142, 29);
             btnCancel.TabIndex = 34;
             btnCancel.Text = "Hủy";
             btnCancel.UseVisualStyleBackColor = true;
@@ -357,8 +356,9 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(773, 472);
+            ClientSize = new Size(761, 527);
             Controls.Add(lblEmpName);
+            Controls.Add(btnCancel);
             Controls.Add(groupBox4);
             Controls.Add(groupBox3);
             Controls.Add(lblEmpCode);

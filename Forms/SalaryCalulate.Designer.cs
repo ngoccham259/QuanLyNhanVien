@@ -31,13 +31,6 @@
             cmbMonth = new ComboBox();
             cmbYear = new ComboBox();
             dgvSalary = new DataGridView();
-            btnCalculate = new Button();
-            label1 = new Label();
-            label2 = new Label();
-            btnConfirm = new Button();
-            txtSearch = new TextBox();
-            btnSearch = new Button();
-            label3 = new Label();
             clmEmpCode = new DataGridViewTextBoxColumn();
             clnEmpName = new DataGridViewTextBoxColumn();
             clnTotalSalary = new DataGridViewTextBoxColumn();
@@ -46,6 +39,14 @@
             clnPromotion = new DataGridViewTextBoxColumn();
             clnDeduction = new DataGridViewTextBoxColumn();
             clnMore = new DataGridViewButtonColumn();
+            btnCalculate = new Button();
+            label1 = new Label();
+            label2 = new Label();
+            btnConfirm = new Button();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
+            label3 = new Label();
+            btnViewSalary = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvSalary).BeginInit();
             SuspendLayout();
             // 
@@ -78,71 +79,6 @@
             dgvSalary.Size = new Size(1051, 339);
             dgvSalary.TabIndex = 2;
             dgvSalary.CellContentClick += T_CellContentClick;
-            // 
-            // btnCalculate
-            // 
-            btnCalculate.Location = new Point(522, 30);
-            btnCalculate.Name = "btnCalculate";
-            btnCalculate.Size = new Size(94, 28);
-            btnCalculate.TabIndex = 3;
-            btnCalculate.Text = "Hoàn Tất";
-            btnCalculate.UseVisualStyleBackColor = true;
-            btnCalculate.Click += btnCalculate_Click;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(22, 30);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 20);
-            label1.TabIndex = 4;
-            label1.Text = "Tháng";
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Location = new Point(272, 30);
-            label2.Name = "label2";
-            label2.Size = new Size(41, 20);
-            label2.TabIndex = 5;
-            label2.Text = "Năm";
-            // 
-            // btnConfirm
-            // 
-            btnConfirm.Location = new Point(937, 47);
-            btnConfirm.Name = "btnConfirm";
-            btnConfirm.Size = new Size(116, 47);
-            btnConfirm.TabIndex = 6;
-            btnConfirm.Text = "Xác Nhận";
-            btnConfirm.UseVisualStyleBackColor = true;
-            btnConfirm.Click += buttonConfirm_Click;
-            // 
-            // txtSearch
-            // 
-            txtSearch.Location = new Point(100, 74);
-            txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(384, 27);
-            txtSearch.TabIndex = 7;
-            txtSearch.TextChanged += textBox1_TextChanged;
-            // 
-            // btnSearch
-            // 
-            btnSearch.Location = new Point(522, 74);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(94, 29);
-            btnSearch.TabIndex = 8;
-            btnSearch.Text = "Tìm Kiếm";
-            btnSearch.UseVisualStyleBackColor = true;
-            btnSearch.Click += btnSearch_Click;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Location = new Point(22, 74);
-            label3.Name = "label3";
-            label3.Size = new Size(72, 20);
-            label3.TabIndex = 9;
-            label3.Text = "Tìm Kiếm";
             // 
             // clmEmpCode
             // 
@@ -202,11 +138,87 @@
             clnMore.UseColumnTextForButtonValue = true;
             clnMore.Width = 125;
             // 
+            // btnCalculate
+            // 
+            btnCalculate.Location = new Point(522, 30);
+            btnCalculate.Name = "btnCalculate";
+            btnCalculate.Size = new Size(94, 28);
+            btnCalculate.TabIndex = 3;
+            btnCalculate.Text = "Tính Lương";
+            btnCalculate.UseVisualStyleBackColor = true;
+            btnCalculate.Click += btnCalculate_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(22, 30);
+            label1.Name = "label1";
+            label1.Size = new Size(50, 20);
+            label1.TabIndex = 4;
+            label1.Text = "Tháng";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(272, 30);
+            label2.Name = "label2";
+            label2.Size = new Size(41, 20);
+            label2.TabIndex = 5;
+            label2.Text = "Năm";
+            // 
+            // btnConfirm
+            // 
+            btnConfirm.Location = new Point(847, 30);
+            btnConfirm.Name = "btnConfirm";
+            btnConfirm.Size = new Size(216, 37);
+            btnConfirm.TabIndex = 6;
+            btnConfirm.Text = "Lưu Bảng Lương";
+            btnConfirm.UseVisualStyleBackColor = true;
+            btnConfirm.Click += buttonConfirm_Click;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(100, 74);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(384, 27);
+            txtSearch.TabIndex = 7;
+            txtSearch.TextChanged += textBox1_TextChanged;
+            // 
+            // btnSearch
+            // 
+            btnSearch.Location = new Point(522, 74);
+            btnSearch.Name = "btnSearch";
+            btnSearch.Size = new Size(94, 29);
+            btnSearch.TabIndex = 8;
+            btnSearch.Text = "Tìm Kiếm";
+            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(22, 74);
+            label3.Name = "label3";
+            label3.Size = new Size(72, 20);
+            label3.TabIndex = 9;
+            label3.Text = "Tìm Kiếm";
+            // 
+            // btnViewSalary
+            // 
+            btnViewSalary.Location = new Point(640, 30);
+            btnViewSalary.Name = "btnViewSalary";
+            btnViewSalary.Size = new Size(94, 29);
+            btnViewSalary.TabIndex = 10;
+            btnViewSalary.Text = "Xem Lương";
+            btnViewSalary.UseVisualStyleBackColor = true;
+            btnViewSalary.Click += btnViewSalary_Click;
+            // 
             // SalaryCalulate
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1065, 496);
+            ClientSize = new Size(1085, 496);
+            Controls.Add(btnViewSalary);
             Controls.Add(label3);
             Controls.Add(btnSearch);
             Controls.Add(txtSearch);
@@ -244,5 +256,6 @@
         private DataGridViewTextBoxColumn clnPromotion;
         private DataGridViewTextBoxColumn clnDeduction;
         private DataGridViewButtonColumn clnMore;
+        private Button btnViewSalary;
     }
 }

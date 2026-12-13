@@ -8,6 +8,7 @@ using System.Windows.Forms;
 using QuanLyNhanVien.Models;
 using QuanLyNhanVien.Services;
 using System.Linq;
+using QuanLyNhanVien.Data;
 
 namespace QuanLyNhanVien.Forms
 {
@@ -15,6 +16,8 @@ namespace QuanLyNhanVien.Forms
     {
         private SalaryService salaryService = new SalaryService();
         private List<EmployeeSalary> employeeSalaries = new List<EmployeeSalary>();
+
+        private AppDbContextFactory appDbContextFactor = new AppDbContextFactory();
         public SalaryCalulate()
         {
             InitializeComponent();
@@ -27,7 +30,6 @@ namespace QuanLyNhanVien.Forms
             SalaryInformation salaryInformation = new SalaryInformation(employeeSalaries[e.RowIndex]);
             salaryInformation.ShowDialog();
 
-            reload();
         }
 
         private void cmbYear_SelectedIndexChanged(object sender, EventArgs e)
@@ -130,6 +132,66 @@ namespace QuanLyNhanVien.Forms
 
             dgvSalary.DataSource = null;
             dgvSalary.DataSource = searched;
+        }
+
+        private void btnViewSalary_Click(object sender, EventArgs e)
+        {
+            using (var context = appDbContextFactor.CreateDbContext())
+            {
+                bool isPayPeriodExist =  context.PayrollPeriods
+                    .Any(pp => pp.StartDate.Month == (int)cmbMonth.SelectedItem && pp.StartDate.Year == (int)cmbYear.SelectedItem);
+
+                if (!isPayPeriodExist)
+                {
+                    MessageBox.Show("Bảng Lương Tháng Này Chưa Tồn Tại");
+                    return;
+                }
+
+                List<EmployeeSalary> esList = context.PayrollPeriods
+                    .Where(
+                        pp => pp.StartDate.Month == (int)cmbMonth.SelectedItem && pp.StartDate.Year == (int)cmbYear.SelectedItem
+                    ).Join(
+                        context.Payrolls,
+                        pp => pp.PayrollPeriodId,
+                        p => p.PayrollPeriodId,
+                        (pp, p) => new { pp, p }
+                    ).Join(
+                        context.Employees,
+                        x => x.p.EmployeeId,
+                        e => e.EmployeeId,
+                        (x, e) => new { x, e}
+                    ).Join(
+                        context.EmploymentContracts,
+                        z => z.e.EmployeeId,
+                        ec => ec.EmployeeId,
+                        (z, ec) => new { z, ec }
+                    ).Select(w => new EmployeeSalary
+                    {
+                        EmpId = w.z.e.EmployeeId,
+                        Code = w.z.e.EmployeeCode,
+                        Name = w.z.e.FullName,
+                        MonthlySalary = (double)w.ec.MonthlySalary,
+                        StandardDays = (int)w.ec.StandardWorkDays,
+                        StandardHours = (int)w.ec.StandardHoursPerDay,
+                        AbsentDay = (int)w.z.x.p.TotalAbsentDays,
+                        PresentDay = (int)w.z.x.p.TotalWorkDays,
+                        LeaveDay = (int)w.z.x.p.TotalLeaveDays,
+                        MissingPunchDay = 0,
+                        OvertimeMinutes = (int)w.z.x.p.OvertimeHours,
+                        WeightedOvertime = 0,
+                        OvertimeSalary = (double)w.z.x.p.OvertimePay,
+                        NetSalary = (double)w.z.x.p.NetPay,
+                        Deduction = (double)w.z.x.p.DeductionTotal,
+                        Promotion = (double)w.z.x.p.PromotionTotal,
+                        Note = w.z.x.p.Note
+                    }
+                    ).ToList();
+
+                employeeSalaries = esList;
+
+                dgvSalary.DataSource = null;
+                dgvSalary.DataSource = employeeSalaries;
+            }
         }
     }
 }

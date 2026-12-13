@@ -119,7 +119,8 @@ namespace QuanLyNhanVien
                     PositionId = context.Positions
                         .Where(p => p.PositionName == cmbPostion.SelectedItem.ToString())
                         .Select(p => (int)p.PositionId)
-                        .FirstOrDefault()
+                        .FirstOrDefault(),
+                    EmpAddress = txtDiaChi.Text
                 };
 
                 context.EmploymentContracts.Add(

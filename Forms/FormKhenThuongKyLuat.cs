@@ -4,13 +4,8 @@ using QuanLyNhanVien.Services;
 
 namespace QuanLyNhanVien
 {
-    /// <summary>
-    /// Màn hình DANH SÁCH quyết định khen thưởng / kỷ luật:
-    /// tìm kiếm - lọc - xem; Thêm/Sửa mở hộp thoại FormChiTietKTKL.
-    /// </summary>
     public partial class FormKhenThuongKyLuat : Form
     {
-        // Gợi ý: private readonly KTKLService service = new KTKLService();
         private readonly KTKLService service = new KTKLService();
 
         public FormKhenThuongKyLuat()
@@ -55,7 +50,6 @@ namespace QuanLyNhanVien
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
-            // TODO: xóa ô từ khóa, đưa 3 ComboBox về index 0, rồi tải lại lưới
             txtTuKhoa.Clear();
             cboLocPhanLoai.SelectedIndex = 0;
             cboLocTrangThai.SelectedIndex = 0;
@@ -69,7 +63,6 @@ namespace QuanLyNhanVien
 
         private void btnThem_Click(object sender, EventArgs e)
         {
-            // TODO: mở hộp thoại thêm mới:
             using var frm = new FormChiTietKTKL();
             if (frm.ShowDialog(this) == DialogResult.OK)
             {

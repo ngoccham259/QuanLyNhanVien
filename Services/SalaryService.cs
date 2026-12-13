@@ -95,8 +95,8 @@ namespace QuanLyNhanVien.Services
                         DeductionTotal = (decimal)es.Deduction,
                         CalculatedAt = DateTime.Now,
                         NetPay = (decimal)es.NetSalary,
-                        PayrollDisciplineDetails = payrollDisciplineDetails
-
+                        PayrollDisciplineDetails = payrollDisciplineDetails,
+                        Note = es.Note,
                     });
                 }
 
