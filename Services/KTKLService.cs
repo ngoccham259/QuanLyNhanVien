@@ -12,7 +12,9 @@ namespace QuanLyNhanVien.Services
         public List<Employee> LayDanhSachNhanVien()
         {
             using var db = appDbContextFactory.CreateDbContext();
-            return db.Employees.OrderBy(nv => nv.FullName).ToList();
+            return db.Employees
+                .Where(nv => nv.EmploymentStatus != "TERMINATED")
+                .OrderBy(nv => nv.FullName).ToList();
         }
 
         public List<Department> LayDanhSachPhongBan()
@@ -23,11 +25,6 @@ namespace QuanLyNhanVien.Services
         #endregion
 
         #region Tìm kiếm - lọc - sắp xếp
-        /// <summary>
-        /// Tìm kiếm quyết định theo nhiều tiêu chí.
-        /// LINQ: JOIN 4 bảng + lọc (where) + sắp xếp (orderby) + chuyển đổi dữ liệu (select new KTKLView).
-        /// Tham số rỗng / bằng 0 nghĩa là "không lọc theo tiêu chí đó".
-        /// </summary>
         public List<KTKLView> TimKiem(string tuKhoa, string phanLoai, int maPB,
                                       int thang, int nam, string trangThai)
         {
@@ -36,7 +33,6 @@ namespace QuanLyNhanVien.Services
 
             var query = from qd in db.KhenThuongKyLuats
                         join nv in db.Employees on qd.MaNv equals nv.EmployeeId
-                        // LEFT JOIN: nhân viên chưa có phòng ban (DepartmentID NULL) vẫn hiện
                         join pb in db.Departments on nv.DepartmentId equals (int?)pb.DepartmentId into dsPB
                         from pb in dsPB.DefaultIfEmpty()
                         join l in db.LoaiKtkls on qd.MaLoai equals l.MaLoai

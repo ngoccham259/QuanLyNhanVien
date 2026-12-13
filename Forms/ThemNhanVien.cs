@@ -120,7 +120,8 @@ namespace QuanLyNhanVien
                         .Where(p => p.PositionName == cmbPostion.SelectedItem.ToString())
                         .Select(p => (int)p.PositionId)
                         .FirstOrDefault(),
-                    EmpAddress = txtDiaChi.Text
+                    EmpAddress = txtDiaChi.Text,
+                    EmploymentStatus = "ACTIVE"
                 };
 
                 context.EmploymentContracts.Add(
@@ -132,6 +133,7 @@ namespace QuanLyNhanVien
                         StandardHoursPerDay = 8,
                         StartDate = DateOnly.FromDateTime(DateTime.Today),
                         EndDate = DateOnly.FromDateTime(DateTime.Today).AddYears(1),
+                        IsActive = true
                     }
                 );
 

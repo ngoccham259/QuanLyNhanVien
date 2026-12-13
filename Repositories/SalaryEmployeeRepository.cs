@@ -45,7 +45,6 @@ namespace QuanLyNhanVien.Repositories
                 GROUP BY A.EmployeeID
             ),
 
-            -- 2. Tổng hợp dữ liệu tăng ca
             Overtime AS
             (
                 SELECT
@@ -66,7 +65,6 @@ namespace QuanLyNhanVien.Repositories
                 GROUP BY O.EmployeeID
             ),
 
-            -- 3. Tổng hợp quyết định khen thưởng / kỷ luật
             Discipline AS
             (
                 SELECT
@@ -128,7 +126,6 @@ namespace QuanLyNhanVien.Repositories
                 GROUP BY K.MaNV
             )
 
-            -- 4. Truy vấn dữ liệu lương nhân viên
             SELECT
                 E.EmployeeID,
                 E.EmployeeCode,
@@ -139,17 +136,14 @@ namespace QuanLyNhanVien.Repositories
                 C.StandardWorkDays,
                 C.StandardHoursPerDay,
 
-                -- Chấm công
                 ISNULL(A.TotalPresentDays, 0) AS TotalPresentDays,
                 ISNULL(A.TotalAbsentDays, 0) AS TotalAbsentDays,
                 ISNULL(A.TotalLeaveDays, 0) AS TotalLeaveDays,
                 ISNULL(A.TotalMissingPunchDays, 0) AS TotalMissingPunchDays,
 
-                -- Tăng ca
                 ISNULL(O.TotalOvertimeMinutes, 0) AS TotalOvertimeMinutes,
                 ISNULL(O.WeightedOvertimeMinutes, 0) AS WeightedOvertimeMinutes,
 
-                -- Khen thưởng / kỷ luật
                 ISNULL(D.BonusIDs, N'') AS BonusIDs,
                 ISNULL(D.DisciplineIDs, N'') AS DisciplineIDs,
 
@@ -161,7 +155,7 @@ namespace QuanLyNhanVien.Repositories
             FROM dbo.Employees E
             INNER JOIN dbo.EmploymentContracts C
                 ON C.EmployeeID = E.EmployeeID
-                AND C.StartDate <= @StartDate
+                AND C.StartDate <= @EndDate
                 AND (C.EndDate IS NULL OR C.EndDate >= @EndDate)
                 AND C.IsActive = 1
 

@@ -33,7 +33,6 @@ namespace QuanLyNhanVien.Forms.Controls
             }
         }
 
-
         public void setLblDayColor()
         {
             lblDay.ForeColor = Color.Red;
