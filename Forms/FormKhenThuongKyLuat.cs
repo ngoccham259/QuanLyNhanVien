@@ -4,6 +4,7 @@ using QuanLyNhanVien.Services;
 
 namespace QuanLyNhanVien
 {
+
     public partial class FormKhenThuongKyLuat : Form
     {
         private readonly KTKLService service = new KTKLService();
@@ -50,6 +51,7 @@ namespace QuanLyNhanVien
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
+ 
             txtTuKhoa.Clear();
             cboLocPhanLoai.SelectedIndex = 0;
             cboLocTrangThai.SelectedIndex = 0;
@@ -63,6 +65,7 @@ namespace QuanLyNhanVien
 
         private void btnThem_Click(object sender, EventArgs e)
         {
+  
             using var frm = new FormChiTietKTKL();
             if (frm.ShowDialog(this) == DialogResult.OK)
             {
