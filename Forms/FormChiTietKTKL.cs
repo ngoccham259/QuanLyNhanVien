@@ -3,19 +3,16 @@ using QuanLyNhanVien.Services;
 
 namespace QuanLyNhanVien
 {
-    /// <summary>
-    /// Hộp thoại nhập quyết định khen thưởng / kỷ luật.
-    /// maQD = 0  -> THÊM mới;  maQD > 0 -> SỬA quyết định đó.
-    /// </summary>
+    
     public partial class FormChiTietKTKL : Form
     {
-        // Gợi ý: KTKLService, LoaiKTKLService, List<LoaiKTKL> dsLoai (để tra mức tiền)
+        
         KTKLService service = new KTKLService();
         LoaiKTKLService loaiService = new LoaiKTKLService();
         List<LoaiKtkl> dsLoai = new List<LoaiKtkl>();
         private readonly int maQD;
 
-        // Form danh sách gọi: new FormChiTietKTKL()  (thêm)  hoặc  new FormChiTietKTKL(maQD)  (sửa)
+        
         public FormChiTietKTKL(int maQD = 0)
         {
             InitializeComponent();
@@ -45,14 +42,14 @@ namespace QuanLyNhanVien
             try
             {
                
-                    // ComboBox nhân viên (LINQ: chuyển đổi dữ liệu hiển thị)
+                   
                     cboNhanVien.DisplayMember = "HienThi";
                     cboNhanVien.ValueMember = "EmployeeId";
                     cboNhanVien.DataSource = service.LayDanhSachNhanVien()
                         .Select(nv => new { nv.EmployeeId, HienThi = $"{nv.EmployeeId} - {nv.FullName}" })
                         .ToList();
 
-                    // ComboBox loại
+              
                     dsLoai = loaiService.LayTatCa();
                     cboLoai.DisplayMember = "HienThi";
                     cboLoai.ValueMember = "MaLoai";
@@ -100,7 +97,7 @@ namespace QuanLyNhanVien
                     MessageBox.Show("Cập nhật quyết định thành công.", "Thông báo",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-                DialogResult = DialogResult.OK;   // đóng hộp thoại, báo form danh sách tải lại
+                DialogResult = DialogResult.OK;   
             }
             catch (Exception ex) when (ex is ArgumentException || ex is InvalidOperationException)
             {
@@ -119,7 +116,7 @@ namespace QuanLyNhanVien
             Close();
         }
         #region Hàm hỗ trợ
-        /// <summary>Chế độ THÊM: điền giá trị mặc định</summary>
+       
         private void HienThiMacDinh()
         {
             dtpNgayQD.Value = DateTime.Today;
@@ -130,7 +127,7 @@ namespace QuanLyNhanVien
             ActiveControl = txtSoQD;
         }
 
-        /// <summary>Chế độ SỬA: đọc quyết định từ CSDL và hiển thị</summary>
+      
         private void HienThiQuyetDinh()
         {
             var qd = service.LayTheoMa(maQD)
@@ -138,8 +135,8 @@ namespace QuanLyNhanVien
 
             txtSoQD.Text = qd.SoQd;
             cboNhanVien.SelectedValue = qd.MaNv;
-            cboLoai.SelectedValue = qd.MaLoai;   // sự kiện này điền mức tiền mặc định...
-            numSoTien.Value = qd.SoTien;         // ...nên gán lại số tiền thật sau đó
+            cboLoai.SelectedValue = qd.MaLoai;  
+            numSoTien.Value = qd.SoTien;       
             dtpNgayQD.Value = new DateTime(qd.NgayQd.Year, qd.NgayQd.Month, qd.NgayQd.Day);
             numThang.Value = qd.ThangApDung;
             numNam.Value = qd.NamApDung;
@@ -147,7 +144,7 @@ namespace QuanLyNhanVien
             lblTrangThai.Text = "Trạng thái: " + qd.TrangThai;
         }
 
-        /// <summary>Đọc dữ liệu trên form thành đối tượng KhenThuongKyLuat</summary>
+       
         private KhenThuongKyLuat DocTuForm()
         {
             if (cboNhanVien.SelectedValue is not int maNV)
