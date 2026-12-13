@@ -44,22 +44,22 @@
             lblDiaChi = new Label();
             groupBox1 = new GroupBox();
             txtDiaChi = new TextBox();
-            txtGioiTinh = new TextBox();
             txtTenNV = new TextBox();
             txtEmail = new TextBox();
             txtSoDienThoai = new TextBox();
             txtNgaySinh = new TextBox();
             txtMaNV = new TextBox();
             groupBox2 = new GroupBox();
+            cmbDepartment = new ComboBox();
+            cmbPosition = new ComboBox();
             txtLuong = new TextBox();
             lblLuong = new Label();
             lblThoiGian = new Label();
             label12 = new Label();
+            label5 = new Label();
             button1 = new Button();
             btnUpdate = new Button();
-            label5 = new Label();
-            cmbPosition = new ComboBox();
-            cmbDepartment = new ComboBox();
+            cboGioiTinh = new ComboBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -206,8 +206,8 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(cboGioiTinh);
             groupBox1.Controls.Add(txtDiaChi);
-            groupBox1.Controls.Add(txtGioiTinh);
             groupBox1.Controls.Add(txtTenNV);
             groupBox1.Controls.Add(txtEmail);
             groupBox1.Controls.Add(txtSoDienThoai);
@@ -239,13 +239,6 @@
             txtDiaChi.Name = "txtDiaChi";
             txtDiaChi.Size = new Size(286, 27);
             txtDiaChi.TabIndex = 27;
-            // 
-            // txtGioiTinh
-            // 
-            txtGioiTinh.Location = new Point(442, 79);
-            txtGioiTinh.Name = "txtGioiTinh";
-            txtGioiTinh.Size = new Size(276, 27);
-            txtGioiTinh.TabIndex = 25;
             // 
             // txtTenNV
             // 
@@ -301,6 +294,22 @@
             groupBox2.TabStop = false;
             groupBox2.Text = "CÔNG VIỆC";
             // 
+            // cmbDepartment
+            // 
+            cmbDepartment.FormattingEnabled = true;
+            cmbDepartment.Location = new Point(547, 37);
+            cmbDepartment.Name = "cmbDepartment";
+            cmbDepartment.Size = new Size(151, 28);
+            cmbDepartment.TabIndex = 24;
+            // 
+            // cmbPosition
+            // 
+            cmbPosition.FormattingEnabled = true;
+            cmbPosition.Location = new Point(137, 42);
+            cmbPosition.Name = "cmbPosition";
+            cmbPosition.Size = new Size(199, 28);
+            cmbPosition.TabIndex = 23;
+            // 
             // txtLuong
             // 
             txtLuong.Location = new Point(137, 91);
@@ -334,6 +343,16 @@
             label12.TabIndex = 16;
             label12.Text = "Lương cơ bản:";
             // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9F);
+            label5.Location = new Point(25, 45);
+            label5.Name = "label5";
+            label5.Size = new Size(82, 20);
+            label5.TabIndex = 4;
+            label5.Text = "Chức danh:";
+            // 
             // button1
             // 
             button1.Location = new Point(428, 460);
@@ -354,31 +373,14 @@
             btnUpdate.UseVisualStyleBackColor = true;
             btnUpdate.Click += btnUpdate_Click;
             // 
-            // label5
+            // cboGioiTinh
             // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 9F);
-            label5.Location = new Point(25, 45);
-            label5.Name = "label5";
-            label5.Size = new Size(82, 20);
-            label5.TabIndex = 4;
-            label5.Text = "Chức danh:";
-            // 
-            // cmbPosition
-            // 
-            cmbPosition.FormattingEnabled = true;
-            cmbPosition.Location = new Point(137, 42);
-            cmbPosition.Name = "cmbPosition";
-            cmbPosition.Size = new Size(199, 28);
-            cmbPosition.TabIndex = 23;
-            // 
-            // cmbDepartment
-            // 
-            cmbDepartment.FormattingEnabled = true;
-            cmbDepartment.Location = new Point(547, 37);
-            cmbDepartment.Name = "cmbDepartment";
-            cmbDepartment.Size = new Size(151, 28);
-            cmbDepartment.TabIndex = 24;
+            cboGioiTinh.FormattingEnabled = true;
+            cboGioiTinh.Items.AddRange(new object[] { "MALE", "FEMALE" });
+            cboGioiTinh.Location = new Point(476, 79);
+            cboGioiTinh.Name = "cboGioiTinh";
+            cboGioiTinh.Size = new Size(242, 28);
+            cboGioiTinh.TabIndex = 28;
             // 
             // ThongTinNhanVien
             // 
@@ -422,7 +424,6 @@
         private Label label12;
         private Button button1;
         private TextBox txtDiaChi;
-        private TextBox txtGioiTinh;
         private TextBox txtTenNV;
         private TextBox txtEmail;
         private TextBox txtSoDienThoai;
@@ -433,5 +434,6 @@
         private ComboBox cmbPosition;
         private Label label5;
         private ComboBox cmbDepartment;
+        private ComboBox cboGioiTinh;
     }
 }

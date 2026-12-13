@@ -264,7 +264,7 @@
             Controls.Add(label2);
             Controls.Add(lblTrangThai);
             Name = "FormChiTietKTKL";
-            Text = "FormChiTietKTKL";
+            Text = "Chi Tiết Khen Thưởng Kỉ Luật";
             Load += FormChiTietKTKL_Load;
             ((System.ComponentModel.ISupportInitialize)numSoTien).EndInit();
             ((System.ComponentModel.ISupportInitialize)numThang).EndInit();

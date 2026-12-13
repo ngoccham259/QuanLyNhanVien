@@ -31,6 +31,13 @@
             cmbMonth = new ComboBox();
             cmbYear = new ComboBox();
             dgvSalary = new DataGridView();
+            btnCalculate = new Button();
+            label1 = new Label();
+            label2 = new Label();
+            btnConfirm = new Button();
+            txtSearch = new TextBox();
+            btnSearch = new Button();
+            label3 = new Label();
             clmEmpCode = new DataGridViewTextBoxColumn();
             clnEmpName = new DataGridViewTextBoxColumn();
             clnTotalSalary = new DataGridViewTextBoxColumn();
@@ -39,13 +46,6 @@
             clnPromotion = new DataGridViewTextBoxColumn();
             clnDeduction = new DataGridViewTextBoxColumn();
             clnMore = new DataGridViewButtonColumn();
-            btnCalculate = new Button();
-            label1 = new Label();
-            label2 = new Label();
-            btnConfirm = new Button();
-            txtSearch = new TextBox();
-            btnSearch = new Button();
-            label3 = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvSalary).BeginInit();
             SuspendLayout();
             // 
@@ -78,64 +78,6 @@
             dgvSalary.Size = new Size(1051, 339);
             dgvSalary.TabIndex = 2;
             dgvSalary.CellContentClick += T_CellContentClick;
-            // 
-            // clmEmpCode
-            // 
-            clmEmpCode.HeaderText = "Mã Nhân Viên";
-            clmEmpCode.MinimumWidth = 6;
-            clmEmpCode.Name = "clmEmpCode";
-            clmEmpCode.Width = 125;
-            // 
-            // clnEmpName
-            // 
-            clnEmpName.HeaderText = "Tên Nhân Viên";
-            clnEmpName.MinimumWidth = 6;
-            clnEmpName.Name = "clnEmpName";
-            clnEmpName.Width = 125;
-            // 
-            // clnTotalSalary
-            // 
-            clnTotalSalary.HeaderText = "Lương Tạm Tính";
-            clnTotalSalary.MinimumWidth = 6;
-            clnTotalSalary.Name = "clnTotalSalary";
-            clnTotalSalary.Width = 125;
-            // 
-            // clnSalaryBase
-            // 
-            clnSalaryBase.HeaderText = "Lương Cơ Bản";
-            clnSalaryBase.MinimumWidth = 6;
-            clnSalaryBase.Name = "clnSalaryBase";
-            clnSalaryBase.Width = 125;
-            // 
-            // clnWeightHour
-            // 
-            clnWeightHour.HeaderText = "Lương Tăng Ca";
-            clnWeightHour.MinimumWidth = 6;
-            clnWeightHour.Name = "clnWeightHour";
-            clnWeightHour.Width = 125;
-            // 
-            // clnPromotion
-            // 
-            clnPromotion.HeaderText = "Thưởng";
-            clnPromotion.MinimumWidth = 6;
-            clnPromotion.Name = "clnPromotion";
-            clnPromotion.Width = 125;
-            // 
-            // clnDeduction
-            // 
-            clnDeduction.HeaderText = "Phạt";
-            clnDeduction.MinimumWidth = 6;
-            clnDeduction.Name = "clnDeduction";
-            clnDeduction.Width = 125;
-            // 
-            // clnMore
-            // 
-            clnMore.HeaderText = "Chi Tiết";
-            clnMore.MinimumWidth = 6;
-            clnMore.Name = "clnMore";
-            clnMore.Text = "Chi Tiết";
-            clnMore.UseColumnTextForButtonValue = true;
-            clnMore.Width = 125;
             // 
             // btnCalculate
             // 
@@ -201,6 +143,64 @@
             label3.Size = new Size(72, 20);
             label3.TabIndex = 9;
             label3.Text = "Tìm Kiếm";
+            // 
+            // clmEmpCode
+            // 
+            clmEmpCode.HeaderText = "Mã Nhân Viên";
+            clmEmpCode.MinimumWidth = 6;
+            clmEmpCode.Name = "clmEmpCode";
+            clmEmpCode.Width = 125;
+            // 
+            // clnEmpName
+            // 
+            clnEmpName.HeaderText = "Tên Nhân Viên";
+            clnEmpName.MinimumWidth = 6;
+            clnEmpName.Name = "clnEmpName";
+            clnEmpName.Width = 125;
+            // 
+            // clnTotalSalary
+            // 
+            clnTotalSalary.HeaderText = "Lương Tháng";
+            clnTotalSalary.MinimumWidth = 6;
+            clnTotalSalary.Name = "clnTotalSalary";
+            clnTotalSalary.Width = 125;
+            // 
+            // clnSalaryBase
+            // 
+            clnSalaryBase.HeaderText = "Lương Cơ Bản";
+            clnSalaryBase.MinimumWidth = 6;
+            clnSalaryBase.Name = "clnSalaryBase";
+            clnSalaryBase.Width = 125;
+            // 
+            // clnWeightHour
+            // 
+            clnWeightHour.HeaderText = "Lương Tăng Ca";
+            clnWeightHour.MinimumWidth = 6;
+            clnWeightHour.Name = "clnWeightHour";
+            clnWeightHour.Width = 125;
+            // 
+            // clnPromotion
+            // 
+            clnPromotion.HeaderText = "Thưởng";
+            clnPromotion.MinimumWidth = 6;
+            clnPromotion.Name = "clnPromotion";
+            clnPromotion.Width = 125;
+            // 
+            // clnDeduction
+            // 
+            clnDeduction.HeaderText = "Phạt";
+            clnDeduction.MinimumWidth = 6;
+            clnDeduction.Name = "clnDeduction";
+            clnDeduction.Width = 125;
+            // 
+            // clnMore
+            // 
+            clnMore.HeaderText = "Chi Tiết";
+            clnMore.MinimumWidth = 6;
+            clnMore.Name = "clnMore";
+            clnMore.Text = "Chi Tiết";
+            clnMore.UseColumnTextForButtonValue = true;
+            clnMore.Width = 125;
             // 
             // SalaryCalulate
             // 

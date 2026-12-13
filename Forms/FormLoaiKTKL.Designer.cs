@@ -161,7 +161,7 @@
             groupBox1.Size = new Size(836, 150);
             groupBox1.TabIndex = 22;
             groupBox1.TabStop = false;
-            groupBox1.Text = "groupBox1";
+            groupBox1.Text = "Khen Thưởng Kỉ Luật";
             // 
             // FormLoaiKTKL
             // 
@@ -175,7 +175,7 @@
             Controls.Add(btnSua);
             Controls.Add(btnThem);
             Name = "FormLoaiKTKL";
-            Text = "FormLoaiKTKL";
+            Text = "Loại Khen Thưởng Kỉ Luật";
             Load += FormLoaiKTKL_Load;
             ((System.ComponentModel.ISupportInitialize)dgvLoai).EndInit();
             ((System.ComponentModel.ISupportInitialize)numMucTien).EndInit();

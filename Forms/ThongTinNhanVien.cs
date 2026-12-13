@@ -47,7 +47,7 @@ namespace QuanLyNhanVien
                     txtNgaySinh.Text = nv.DateOfBirth.HasValue
                         ? nv.DateOfBirth.Value.ToString("dd/MM/yyyy")
                         : "";
-                    txtGioiTinh.Text = nv.Gender;
+                    cboGioiTinh.SelectedItem = nv.Gender;
                     txtEmail.Text = nv.Email;
                     txtSoDienThoai.Text = nv.Phone;
                     txtDiaChi.Text = nv.EmpAddress;
@@ -93,7 +93,7 @@ namespace QuanLyNhanVien
                         txtNgaySinh.Text,
                         "dd/MM/yyyy"
                     );
-                    nv.Gender = txtGioiTinh.Text;
+                    nv.Gender = cboGioiTinh.SelectedItem.ToString();
                     nv.PositionId = context.Positions
                         .Where(p => p.PositionName == cmbPosition.SelectedItem.ToString())
                         .Select(p => p.PositionId)
