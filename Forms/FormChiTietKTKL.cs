@@ -119,6 +119,12 @@ namespace QuanLyNhanVien
             lblTrangThai.Text = "Trạng thái: Chờ duyệt (quyết định mới)";
             cboLoai_SelectedIndexChanged(cboLoai, EventArgs.Empty);
             ActiveControl = txtSoQD;
+            cboNhanVien.SelectedIndex = -1;
+            cboLoai.SelectedIndex = -1;
+            txtSoQD.Clear();
+            txtLyDo.Clear();
+            numSoTien.Value = 0;
+            ActiveControl = txtSoQD;
         }
 
         private void HienThiQuyetDinh()

@@ -99,7 +99,6 @@
             tlpCelendar.Size = new Size(1126, 531);
             tlpCelendar.TabIndex = 13;
             tlpCelendar.Click += tlpCelendar_Click;
-            tlpCelendar.DoubleClick += tlpCelendar_DoubleClick;
             // 
             // lblSunday
             // 
@@ -220,7 +219,6 @@
             label2.Size = new Size(52, 25);
             label2.TabIndex = 15;
             label2.Text = "Năm";
-            label2.Click += label2_Click;
             // 
             // tableLayoutPanel1
             // 
@@ -239,7 +237,6 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutPanel1.Size = new Size(419, 55);
             tableLayoutPanel1.TabIndex = 16;
-            tableLayoutPanel1.Paint += tableLayoutPanel1_Paint;
             // 
             // lblAttendanceTotaWorkDays
             // 

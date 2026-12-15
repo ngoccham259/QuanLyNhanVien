@@ -86,11 +86,6 @@ namespace QuanLyNhanVien
             }
         }
 
-        private void dgvKTKL_SelectionChanged(object sender, EventArgs e)
-        {
-            
-        }
-
         private void btnXoa_Click(object sender, EventArgs e)
         {
             var d = LayDongDangChon();

@@ -57,7 +57,6 @@
             cmbMonth.Name = "cmbMonth";
             cmbMonth.Size = new Size(151, 28);
             cmbMonth.TabIndex = 0;
-            cmbMonth.SelectedIndexChanged += cmbMonth_SelectedIndexChanged;
             // 
             // cmbYear
             // 
@@ -182,7 +181,6 @@
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(384, 27);
             txtSearch.TabIndex = 7;
-            txtSearch.TextChanged += textBox1_TextChanged;
             // 
             // btnSearch
             // 

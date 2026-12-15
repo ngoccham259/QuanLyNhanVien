@@ -43,6 +43,7 @@
             lblSoDienThoai = new Label();
             lblDiaChi = new Label();
             groupBox1 = new GroupBox();
+            cboGioiTinh = new ComboBox();
             txtDiaChi = new TextBox();
             txtTenNV = new TextBox();
             txtEmail = new TextBox();
@@ -59,7 +60,6 @@
             label5 = new Label();
             button1 = new Button();
             btnUpdate = new Button();
-            cboGioiTinh = new ComboBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -233,6 +233,15 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "THÔNG TIN CÁ NHÂN";
             // 
+            // cboGioiTinh
+            // 
+            cboGioiTinh.FormattingEnabled = true;
+            cboGioiTinh.Items.AddRange(new object[] { "MALE", "FEMALE" });
+            cboGioiTinh.Location = new Point(476, 79);
+            cboGioiTinh.Name = "cboGioiTinh";
+            cboGioiTinh.Size = new Size(242, 28);
+            cboGioiTinh.TabIndex = 28;
+            // 
             // txtDiaChi
             // 
             txtDiaChi.Location = new Point(432, 134);
@@ -365,22 +374,13 @@
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(255, 460);
+            btnUpdate.Location = new Point(265, 460);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(122, 29);
             btnUpdate.TabIndex = 23;
             btnUpdate.Text = "Cập nhật";
             btnUpdate.UseVisualStyleBackColor = true;
             btnUpdate.Click += btnUpdate_Click;
-            // 
-            // cboGioiTinh
-            // 
-            cboGioiTinh.FormattingEnabled = true;
-            cboGioiTinh.Items.AddRange(new object[] { "MALE", "FEMALE" });
-            cboGioiTinh.Location = new Point(476, 79);
-            cboGioiTinh.Name = "cboGioiTinh";
-            cboGioiTinh.Size = new Size(242, 28);
-            cboGioiTinh.TabIndex = 28;
             // 
             // ThongTinNhanVien
             // 

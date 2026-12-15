@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 
 namespace QuanLyNhanVien.Models.Entities;
+
 public partial class KhenThuongKyLuat
 {
     public int MaQd { get; set; }
@@ -31,11 +32,4 @@ public partial class KhenThuongKyLuat
     public virtual Employee MaNvNavigation { get; set; } = null!;
 
     public virtual ICollection<PayrollDisciplineDetail> PayrollDisciplineDetails { get; set; } = new List<PayrollDisciplineDetail>();
-}
-
-public static class TrangThaiQD
-{
-    public const string ChoDuyet = "Chờ duyệt";
-    public const string DaDuyet = "Đã duyệt";
-    public const string DaHuy = "Đã hủy";
 }

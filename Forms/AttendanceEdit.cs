@@ -46,10 +46,5 @@ namespace QuanLyNhanVien.Forms
                 EmployeeId, Date, tpkIn.Value, tpkOut.Value, cmbStatus.SelectedItem.ToString()
             );
         }
-
-        private void AttendanceEdit_Load(object sender, EventArgs e)
-        {
-            
-        }
     }
 }

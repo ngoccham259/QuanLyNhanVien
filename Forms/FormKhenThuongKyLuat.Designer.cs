@@ -244,7 +244,6 @@
             dgvKTKL.Location = new Point(36, 318);
             dgvKTKL.Name = "dgvKTKL";
             dgvKTKL.CellDoubleClick += dgvKTKL_CellDoubleClick;
-            dgvKTKL.SelectionChanged += dgvKTKL_SelectionChanged;
             dgvKTKL.RowHeadersWidth = 51;
             dgvKTKL.Size = new Size(1059, 264);
             dgvKTKL.TabIndex = 26;

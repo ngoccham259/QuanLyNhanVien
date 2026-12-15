@@ -129,7 +129,6 @@
             Controls.Add(label1);
             Name = "AttendanceEdit";
             Text = "Thay Đổi Dữ Liệu Chấm Công";
-            Load += AttendanceEdit_Load;
             ResumeLayout(false);
             PerformLayout();
         }

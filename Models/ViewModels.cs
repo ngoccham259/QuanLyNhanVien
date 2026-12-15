@@ -43,7 +43,6 @@ namespace QuanLyNhanVien.Models
         public string TrangThai { get; set; } = "";
     }
 
-    /// <summary>Một dòng kết quả thống kê theo phòng ban</summary>
     public class ThongKeKTKLView
     {
         [DisplayName("Phòng ban")]

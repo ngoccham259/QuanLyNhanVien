@@ -4,7 +4,6 @@ using QuanLyNhanVien.Models;
 
 namespace QuanLyNhanVien.Services
 {
-    /// <summary>Nghiệp vụ quyết định khen thưởng / kỷ luật</summary>
     public class KTKLService
     {
         private AppDbContextFactory appDbContextFactory = new AppDbContextFactory();
@@ -70,7 +69,6 @@ namespace QuanLyNhanVien.Services
         #endregion
 
         #region Thêm - Sửa - Xóa
-        /// <summary>Kiểm tra dữ liệu đầu vào và ràng buộc nghiệp vụ</summary>
         private void KiemTra(KhenThuongKyLuat qd)
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -89,12 +87,8 @@ namespace QuanLyNhanVien.Services
                 throw new ArgumentException("Tháng áp dụng phải từ 1 đến 12.");
             if (qd.NamApDung < 2000 || qd.NamApDung > 2100)
                 throw new ArgumentException("Năm áp dụng phải từ 2000 đến 2100.");
-
-            // Kỳ áp dụng không được trước tháng ra quyết định
             if (qd.NamApDung * 12 + qd.ThangApDung < qd.NgayQd.Year * 12 + qd.NgayQd.Month)
                 throw new ArgumentException("Kỳ áp dụng (tháng/năm) không được trước tháng ra quyết định.");
-
-            // LINQ: kiểm tra trùng số quyết định
             if (db.KhenThuongKyLuats.Any(q => q.SoQd == qd.SoQd && q.MaQd != qd.MaQd))
                 throw new ArgumentException($"Số quyết định \"{qd.SoQd}\" đã tồn tại.");
             if (!db.Employees.Any(nv => nv.EmployeeId == qd.MaNv))
@@ -102,8 +96,6 @@ namespace QuanLyNhanVien.Services
             if (!db.LoaiKtkls.Any(l => l.MaLoai == qd.MaLoai))
                 throw new ArgumentException("Loại khen thưởng/kỷ luật không tồn tại.");
         }
-
-        /// <summary>Thêm quyết định mới, luôn ở trạng thái "Chờ duyệt"</summary>
         public void Them(KhenThuongKyLuat qd)
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -116,8 +108,6 @@ namespace QuanLyNhanVien.Services
             db.KhenThuongKyLuats.Add(qd);
             db.SaveChanges();
         }
-
-        /// <summary>Chỉ cho sửa khi quyết định còn "Chờ duyệt"</summary>
         public void Sua(KhenThuongKyLuat moi)
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -141,7 +131,6 @@ namespace QuanLyNhanVien.Services
             db.SaveChanges();
         }
 
-        /// <summary>Không cho xóa quyết định đã duyệt (vì đã được tính vào lương)</summary>
         public void Xoa(int maQD)
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -157,7 +146,6 @@ namespace QuanLyNhanVien.Services
         #endregion
 
         #region Nghiệp vụ: Duyệt / Hủy
-        /// <summary>Chờ duyệt -> Đã duyệt (ghi nhận ngày duyệt)</summary>
         public void Duyet(int maQD)
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -171,7 +159,6 @@ namespace QuanLyNhanVien.Services
             db.SaveChanges();
         }
 
-        /// <summary>Chờ duyệt / Đã duyệt -> Đã hủy</summary>
         public void Huy(int maQD)
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -186,10 +173,6 @@ namespace QuanLyNhanVien.Services
             db.SaveChanges();
         }
 
-        /// <summary>
-        /// Duyệt tất cả quyết định "Chờ duyệt" của 1 kỳ trong 1 TRANSACTION:
-        /// hoặc duyệt hết, hoặc không duyệt cái nào (đảm bảo nhất quán dữ liệu).
-        /// </summary>
         public int DuyetTheoKy(int thang, int nam)
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -218,10 +201,6 @@ namespace QuanLyNhanVien.Services
         #endregion
 
         #region Liên kết với phân hệ TÍNH LƯƠNG
-        /// <summary>
-        /// Tổng tiền thưởng và tiền phạt (đã duyệt) của 1 nhân viên trong 1 kỳ lương.
-        /// Bạn làm phần tính lương gọi hàm này: Lương = ... + TongThuong - TongPhat.
-        /// </summary>
         public (decimal TongThuong, decimal TongPhat) TinhThuongPhat(int maNV, int thang, int nam)
         {
             using var db = appDbContextFactory.CreateDbContext();

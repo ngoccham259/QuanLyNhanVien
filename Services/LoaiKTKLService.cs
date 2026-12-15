@@ -3,11 +3,9 @@ using QuanLyNhanVien.Models.Entities;
 
 namespace QuanLyNhanVien.Services
 {
-    /// <summary>Nghiệp vụ cho danh mục Loại khen thưởng / kỷ luật</summary>
     public class LoaiKTKLService
     {
         private AppDbContextFactory appDbContextFactory = new AppDbContextFactory();
-        /// <summary>Lấy tất cả loại, sắp xếp theo phân loại rồi theo tên (LINQ: sắp xếp)</summary>
         public List<LoaiKtkl> LayTatCa()
         {
             using var db = appDbContextFactory.CreateDbContext();
@@ -17,7 +15,6 @@ namespace QuanLyNhanVien.Services
                      .ToList();
         }
 
-        /// <summary>Kiểm tra dữ liệu đầu vào trước khi lưu</summary>
         private void KiemTra(LoaiKtkl loai)
         {
             if (string.IsNullOrWhiteSpace(loai.TenLoai))
@@ -27,7 +24,6 @@ namespace QuanLyNhanVien.Services
             if (loai.MucTien < 0)
                 throw new ArgumentException("Mức tiền không được âm.");
 
-            // LINQ: kiểm tra trùng tên (bỏ qua chính bản ghi đang sửa)
             using var db = appDbContextFactory.CreateDbContext();
             bool trung = db.LoaiKtkls.Any(l => l.TenLoai == loai.TenLoai && l.MaLoai != loai.MaLoai);
             if (trung)
@@ -63,7 +59,6 @@ namespace QuanLyNhanVien.Services
             var loai = db.LoaiKtkls.FirstOrDefault(l => l.MaLoai == maLoai)
                        ?? throw new InvalidOperationException("Không tìm thấy loại cần xóa.");
 
-            // Ràng buộc nghiệp vụ: loại đã được dùng trong quyết định thì không cho xóa
             if (db.KhenThuongKyLuats.Any(q => q.MaLoai == maLoai))
                 throw new InvalidOperationException("Loại này đã được dùng trong quyết định, không thể xóa.");
 

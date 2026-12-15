@@ -5,7 +5,7 @@ namespace QuanLyNhanVien.Data
 {
     public class AppDbContextFactory
     {
-        private readonly string connectionString = "Data Source=localhost\\MSSQLSERVER01;Initial Catalog=master;Integrated Security=True;Persist Security Info=False;Pooling=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Command Timeout=0";
+        private readonly string connectionString = "Data Source=localhost\\MSSQLSERVER01;Initial Catalog=QLNV;Integrated Security=True;Persist Security Info=False;Pooling=False;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True;Command Timeout=120";
 
         public AppDbContextFactory() { }
         public AppDbContextFactory(string connectionString)

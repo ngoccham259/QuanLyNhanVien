@@ -42,13 +42,10 @@ namespace QuanLyNhanVien.Forms
 
         private void EmployeeInformation_Load(object sender, EventArgs e)
         {
-            // Tháng
             for (int month = 1; month <= 12; month++)
             {
                 cboMonth.Items.Add(month);
             }
-
-            // Năm
             for (int year = 2020; year <= 2035; year++)
             {
                 cboYear.Items.Add(year);
@@ -83,17 +80,12 @@ namespace QuanLyNhanVien.Forms
             int month = (int)cboMonth.SelectedItem;
             int year = (int)cboYear.SelectedItem;
 
-            // 1. Truy vấn dữ liệu chấm công
             List<AttendanceDailySummary> attendances =
                 attendanceEmployeeRepository.getEmployeeAttendanceById(EmployeeId, year, month);
-
-            // 2. Chuyển List thành Dictionary để tìm dữ liệu theo ngày nhanh hơn
             Dictionary<DateOnly, AttendanceDailySummary> attendanceDict =
                 attendances.ToDictionary(x => x.WorkDate);
 
             DateTime firstDay = new DateTime(year, month, 1);
-
-            // Chuyển Sunday = 0 thành Monday = 0
             int startDay = ((int)firstDay.DayOfWeek + 6) % 7;
 
             int daysInMonth = DateTime.DaysInMonth(year, month);
@@ -110,7 +102,6 @@ namespace QuanLyNhanVien.Forms
                 AttendanceControl attendanceControl = new AttendanceControl();
                 attendanceControl.Dock = DockStyle.Fill;
 
-                // Lưu thông tin để sử dụng khi click
                 attendanceControl.EmployeeId = EmployeeId;
                 attendanceControl.AttendanceDate = currentDate;
                 attendanceControl.Click += AttendanceControl_Click;
@@ -170,15 +161,13 @@ namespace QuanLyNhanVien.Forms
             tlpCelendar.ColumnStyles.Clear();
             tlpCelendar.RowStyles.Clear();
 
-            // Chia đều 7 cột
             for (int i = 0; i < 7; i++)
             {
                 tlpCelendar.ColumnStyles.Add(
                     new ColumnStyle(SizeType.Percent, 100f / 7)
                 );
             }
-
-            // Chia đều 7 hàng
+   
             for (int i = 0; i < 7; i++)
             {
                 tlpCelendar.RowStyles.Add(
@@ -187,31 +176,11 @@ namespace QuanLyNhanVien.Forms
             }
         }
 
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void tableLayoutPanel1_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
         private void reload(int employeeId)
         {
             loadCalendar(employeeId);
             loadAttendanceSummary(employeeId);
         }
-
-        private void tlpCelendar_DoubleClick(object sender, EventArgs e)
-        {
-            //TableLayoutPanelCellPosition cell =
-            //tlpCelendar.GetCellPosition(e.Location);
-
-            //int column = cell.Column;
-            //int row = cell.Row;
-        }
-
         private void tlpCelendar_Click(object sender, EventArgs e)
         {
 

@@ -9,6 +9,7 @@ using QuanLyNhanVien.Models;
 using QuanLyNhanVien.Services;
 using System.Linq;
 using QuanLyNhanVien.Data;
+using Microsoft.EntityFrameworkCore.ValueGeneration.Internal;
 
 namespace QuanLyNhanVien.Forms
 {
@@ -16,7 +17,6 @@ namespace QuanLyNhanVien.Forms
     {
         private SalaryService salaryService = new SalaryService();
         private List<EmployeeSalary> employeeSalaries = new List<EmployeeSalary>();
-
         private AppDbContextFactory appDbContextFactor = new AppDbContextFactory();
         public SalaryCalulate()
         {
@@ -27,7 +27,8 @@ namespace QuanLyNhanVien.Forms
         {
             if (employeeSalaries.Count == 0 || e.RowIndex < 0) return;
 
-            SalaryInformation salaryInformation = new SalaryInformation(employeeSalaries[e.RowIndex]);
+            SalaryInformation salaryInformation = new SalaryInformation(employeeSalaries.Where(es => es.Code == dgvSalary.Rows[e.RowIndex].Cells["clmEmpCode"].Value)
+                                                                            .FirstOrDefault());
             salaryInformation.ShowDialog();
 
         }
@@ -42,8 +43,6 @@ namespace QuanLyNhanVien.Forms
             {
                 cmbMonth.Items.Add(month);
             }
-
-            // Năm
             for (int year = 2020; year <= 2035; year++)
             {
                 cmbYear.Items.Add(year);
@@ -87,10 +86,6 @@ namespace QuanLyNhanVien.Forms
             dgvSalary.DataSource = employeeSalaries;
         }
 
-        private void cmbMonth_SelectedIndexChanged(object sender, EventArgs e)
-        {
-        }
-
         private void btnCalculate_Click(object sender, EventArgs e)
         {
             reload();
@@ -119,11 +114,6 @@ namespace QuanLyNhanVien.Forms
                     Convert.ToInt32(cmbYear.SelectedItem)
                 );
             }
-        }
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
-        {
-
         }
 
         private void btnSearch_Click(object sender, EventArgs e)
